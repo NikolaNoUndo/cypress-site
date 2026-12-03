@@ -1,0 +1,64 @@
+<!--
+  Archived: the "Just add Cypress as a user in your ERP" section (photo background, the users table).
+  To bring it back, paste it after the Solutions section in dark-grid.html and call
+  startAddUserStory(find<HTMLElement>('.adduser')) from src/dark-grid.ts (import it from
+  './adduser-story'); its styles are still in sections.css.
+-->
+    <section class="section section-paper" id="add-cypress" aria-labelledby="add-title">
+      <!--
+        Cypress joins your ERP the way a new teammate would. The table is drawn in HTML and
+        src/adduser-story.ts plays it once the card scrolls into view: Add user is pressed, a
+        row opens, the name is typed, access is granted one area at a time, the status goes
+        Invited > Connecting > Active, and then Last activity keeps updating with what the
+        agent just did (the list is in adduser-story.ts). Your team's rows show when each
+        person last did something, so the contrast is the point. The markup below is the
+        finished state, which is what shows without JS or with reduced motion.
+        Names and numbers are illustrative.
+      -->
+      <div class="adduser" data-reveal>
+        <h2 class="adduser-title" id="add-title">Just add Cypress<br /> as a user in your ERP.</h2>
+        <div class="adduser-card" aria-hidden="true">
+          <div class="adduser-head">
+            <span class="adduser-app"><b>Your ERP</b><small>Settings / Users</small></span>
+            <span class="adduser-button" data-part="add"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" /></svg>Add user</span>
+          </div>
+          <div class="adduser-table">
+            <div class="adduser-row adduser-labels"><span>User</span><span>Access</span><span>Last activity</span><span>Status</span></div>
+            <div class="adduser-new" data-part="row">
+              <div>
+                <div class="adduser-row">
+                  <span class="adduser-user"><i class="agent-mark" data-part="mark"></i><span><b data-part="name">Cypress</b><small data-part="role">AI agent</small></span></span>
+                  <span class="adduser-access" data-part="access"><span>Deductions</span><span>invoices</span><span>remittances</span></span>
+                  <span class="adduser-activity" data-part="activity"><span>Matched 212 remittance lines</span><small>Just now</small></span>
+                  <span><em class="adduser-status" data-part="status">Active</em></span>
+                </div>
+              </div>
+            </div>
+            <div class="adduser-row is-team">
+              <span class="adduser-user"><i class="adduser-face">MC</i><span><b>Maria Chen</b><small>AP manager</small></span></span>
+              <span>Invoices, payments</span>
+              <span class="adduser-activity"><span>Approved 3 invoices</span><small>2 hours ago</small></span>
+              <span><em class="adduser-status">Active</em></span>
+            </div>
+            <div class="adduser-row is-team">
+              <span class="adduser-user"><i class="adduser-face">DO</i><span><b>David Okafor</b><small>AR specialist</small></span></span>
+              <span>Deductions, claims</span>
+              <span class="adduser-activity"><span>Exported AR aging</span><small>Yesterday</small></span>
+              <span><em class="adduser-status">Active</em></span>
+            </div>
+            <div class="adduser-row is-team">
+              <span class="adduser-user"><i class="adduser-face">PN</i><span><b>Priya Nair</b><small>Controller</small></span></span>
+              <span>All modules</span>
+              <span class="adduser-activity"><span>Closed March books</span><small>3 days ago</small></span>
+              <span><em class="adduser-status">Active</em></span>
+            </div>
+            <div class="adduser-row is-team">
+              <span class="adduser-user"><i class="adduser-face">TB</i><span><b>Tom Becker</b><small>Sales ops</small></span></span>
+              <span>Orders, customers</span>
+              <span class="adduser-activity"><span>Updated price list</span><small>Last week</small></span>
+              <span><em class="adduser-status">Active</em></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

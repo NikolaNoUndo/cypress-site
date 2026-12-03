@@ -1,0 +1,522 @@
+<!--
+  Archived: the isometric bento for #industries (Graphify-like style), replaced by a flat bento in the site's own style.
+  To restore: put the markup below back in place of the .bento div in dark-grid.html, the CSS into src/sections.css
+  (before "/* Calculate earnings */"), and archive/bento-graph-iso.ts back to src/bento-graph.ts.
+-->
+
+      <!--
+        A bento of what Cypress does, each card a small isometric drawing over a faint iso grid.
+        The drawings are inline SVG on three planes: the floor, and the two walls. Each plane is
+        a <g> with an isometric matrix, so the shapes inside are plain rects and text.
+          floor (text runs up-right):  matrix(0.866 -0.5 0.866 0.5 x y)
+          right wall (runs up-right):  matrix(0.866 -0.5 0 1 x y)
+          left wall (runs down-right): matrix(0.866 0.5 0 1 x y)
+        The first card's graph is drawn by src/bento-graph.ts. Case numbers and names are illustrative.
+      -->
+      <div class="bento" data-reveal>
+        <article class="bento-card bento-tall">
+          <div class="bento-art">
+            <canvas class="bento-graph" aria-hidden="true"></canvas>
+          </div>
+          <div class="bento-copy">
+            <h3>Every deduction, connected</h3>
+            <p>Dots are deductions; lines tie each one to its invoice, PO and proof. Hover one to see what it touches.</p>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-art" aria-hidden="true">
+            <!-- Your ERP as a server cabinet, with Cypress on its screen. -->
+            <svg class="bento-svg" viewBox="0 0 400 230">
+              <polygon class="iso-face" points="200,14 252,44 200,74 148,44" />
+              <polygon class="iso-face" points="148,174 200,204 200,74 148,44" />
+              <polygon class="iso-face iso-shade" points="252,174 200,204 200,74 252,44" />
+              <g transform="matrix(0.866 0.5 0 1 148.04 174)">
+                <rect class="iso-screen" x="8" y="-118" width="44" height="66" />
+                <path class="iso-screen-web" d="M16-106 30-96 44-104M30-96 24-76 40-68 30-60M24-76 16-64M40-68 44-86 30-96" />
+                <rect class="iso-ink" x="8" y="-42" width="44" height="10" />
+              </g>
+              <g transform="matrix(-0.866 0.5 0 1 251.96 174)">
+                <path class="iso-vents" d="M10-112H50M10-104H50M10-96H50M10-88H50M10-80H50M10-72H50M10-64H50M10-56H50" />
+              </g>
+            </svg>
+          </div>
+          <div class="bento-copy">
+            <h3>Inside your ERP</h3>
+            <p>Cypress logs in to NetSuite, SAP or Dynamics as a user. Nothing to install, nothing to migrate.</p>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-art" aria-hidden="true">
+            <!-- A question on a wall, the documents scattered on the floor, the answer bracketed. -->
+            <svg class="bento-svg" viewBox="0 0 400 230">
+              <g class="iso-label" transform="matrix(0.866 -0.5 0.866 0.5 22 196)">
+                <text x="0" y="0">promo-calendar</text>
+                <text x="150" y="0">kroger-portal</text>
+                <text x="290" y="0">case-4830</text>
+                <text x="-20" y="40">remit-1042</text>
+                <text class="is-answer" x="110" y="40">pod-4821.pdf</text>
+                <path class="iso-bracket" d="M103 33v-9h8M103 43v9h8M191 33v-9h-8M191 43v9h-8" />
+                <text x="250" y="40">bol-7731</text>
+                <text x="40" y="80">store-list</text>
+                <text x="170" y="80">deductions-q3</text>
+              </g>
+              <g transform="matrix(0.866 -0.5 0 1 64 150)">
+                <rect class="iso-card" x="0" y="-30" width="222" height="30" />
+                <text class="iso-query" x="12" y="-10">Q: why was Kroger short?</text>
+              </g>
+            </svg>
+          </div>
+          <div class="bento-copy">
+            <h3>Ask, don't dig</h3>
+            <p>Ask why a customer short-paid and get the answer with the documents behind it.</p>
+          </div>
+        </article>
+
+        <article class="bento-card bento-wide">
+          <div class="bento-art" aria-hidden="true">
+            <!-- Retailer portals as app tiles lying on the floor. -->
+            <svg class="bento-svg" viewBox="0 0 260 160" preserveAspectRatio="xMidYMid meet">
+              <g transform="matrix(0.866 0.5 -0.866 0.5 132 30)">
+                <rect class="tile-vermilion" x="0" y="0" width="56" height="56" rx="12" />
+                <path class="tile-glyph-paper" transform="translate(10 10) scale(1.5)" d="M4 9 5.5 4h13L20 9 M5 9v11h14V9 M3 9h18 M10 20v-5h4v5" />
+              </g>
+              <g transform="matrix(0.866 0.5 -0.866 0.5 62 22)">
+                <rect class="tile-ink" x="0" y="0" width="36" height="36" rx="8" />
+                <path class="tile-glyph-paper" transform="translate(7 7) scale(0.92)" d="M2 6h12v10H2z M14 9h4l3 3.5V16h-7 M5 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M15 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0" />
+              </g>
+              <g transform="matrix(0.866 0.5 -0.866 0.5 218 52)">
+                <rect class="tile-line" x="0" y="0" width="40" height="40" rx="9" />
+                <path class="tile-glyph-ink" transform="translate(8 8) scale(1)" d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z M3 7.5l9 4.5 9-4.5 M12 12v9" />
+              </g>
+              <g transform="matrix(0.866 0.5 -0.866 0.5 70 84)">
+                <rect class="tile-line" x="0" y="0" width="40" height="40" rx="9" />
+                <path class="tile-glyph-ink" transform="translate(8 8) scale(1)" d="M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6" />
+              </g>
+              <g transform="matrix(0.866 0.5 -0.866 0.5 190 108)">
+                <rect class="tile-ink" x="0" y="0" width="32" height="32" rx="7" />
+                <path class="tile-glyph-paper" transform="translate(6 6) scale(0.84)" d="M3 12V3h9l9 9-9 9z M7 7.5a.5.5 0 1 0 1 0a.5.5 0 1 0-1 0" />
+              </g>
+            </svg>
+          </div>
+          <div class="bento-copy">
+            <h3>Every retailer portal</h3>
+            <p>Cypress files each dispute in the retailer's own portal and format, from Walmart and Kroger to your regional distributors.</p>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-art" aria-hidden="true">
+            <!-- One remittance wired to the invoices it pays; the short one in vermilion. -->
+            <svg class="bento-svg" viewBox="0 0 400 230">
+              <path class="iso-link" d="M120 112 300 70" />
+              <path class="iso-link is-short" d="M120 112 286 178" />
+              <g class="iso-cube">
+                <rect transform="matrix(-0.866 -0.5 0 1 120 150)" x="0" y="-52" width="52" height="52" />
+                <rect transform="matrix(0.866 -0.5 0 1 120 150)" x="0" y="-52" width="52" height="52" />
+                <rect transform="matrix(-0.866 -0.5 0.866 -0.5 120 98)" x="0" y="0" width="52" height="52" />
+                <path d="M120 98v52" />
+              </g>
+              <g class="iso-cube">
+                <rect transform="matrix(-0.866 -0.5 0 1 300 92)" x="0" y="-30" width="30" height="30" />
+                <rect transform="matrix(0.866 -0.5 0 1 300 92)" x="0" y="-30" width="30" height="30" />
+                <rect transform="matrix(-0.866 -0.5 0.866 -0.5 300 62)" x="0" y="0" width="30" height="30" />
+              </g>
+              <g class="iso-cube is-short">
+                <rect transform="matrix(-0.866 -0.5 0 1 286 200)" x="0" y="-30" width="30" height="30" />
+                <rect transform="matrix(0.866 -0.5 0 1 286 200)" x="0" y="-30" width="30" height="30" />
+                <rect transform="matrix(-0.866 -0.5 0.866 -0.5 286 170)" x="0" y="0" width="30" height="30" />
+              </g>
+              <text class="iso-tag" x="120" y="116">remittance</text>
+              <text class="iso-tag" x="300" y="74">inv 88231</text>
+              <text class="iso-tag is-short" x="286" y="182">inv 88233 short</text>
+            </svg>
+          </div>
+          <div class="bento-copy">
+            <h3>Payments to invoices</h3>
+            <p>For wholesalers: each remittance matched to the invoices it pays, and the short ones flagged.</p>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-art" aria-hidden="true">
+            <!-- The dispute queue laid on the floor: case, reason, status. -->
+            <svg class="bento-svg" viewBox="0 0 400 230">
+              <g class="iso-label iso-queue" transform="matrix(0.866 -0.5 0.866 0.5 30 138)">
+                <text class="is-faint" x="0" y="0">#4821</text>
+                <text class="is-strong" x="48" y="0">short ship</text>
+                <rect class="iso-chip is-hot" x="126" y="-11" width="70" height="16" rx="2" />
+                <text class="iso-chip-text is-hot" x="134" y="1">proof sent</text>
+                <text class="is-faint" x="0" y="40">#4830</text>
+                <text class="is-strong" x="48" y="40">promo overbill</text>
+                <rect class="iso-chip" x="152" y="29" width="58" height="16" rx="2" />
+                <text class="iso-chip-text" x="160" y="41">disputed</text>
+                <text class="is-faint" x="0" y="80">#4834</text>
+                <text class="is-strong" x="48" y="80">late fine</text>
+                <rect class="iso-chip" x="116" y="69" width="40" height="16" rx="2" />
+                <text class="iso-chip-text" x="124" y="81">won</text>
+                <text class="is-faint" x="0" y="120">#4852</text>
+                <text class="is-strong" x="48" y="120">unsaleables</text>
+                <text class="is-faint" x="0" y="160">#4861</text>
+                <text class="is-strong" x="48" y="160">label fine</text>
+              </g>
+            </svg>
+          </div>
+          <div class="bento-copy">
+            <h3>One dispute queue</h3>
+            <p>Every open deduction in one place, ranked by value and deadline.</p>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-art" aria-hidden="true">
+            <!-- The proof as a standing sheet; a dotted trail carries the claim to it. -->
+            <svg class="bento-svg" viewBox="0 0 400 230">
+              <path class="iso-trail" d="M44 150 104 184.6 160 152.3" />
+              <g transform="matrix(0.866 0.5 -0.866 0.5 160 146)">
+                <rect class="iso-dot" x="0" y="0" width="9" height="9" />
+              </g>
+              <g transform="matrix(0.866 -0.5 0 1 226 176)">
+                <rect class="iso-sheet" x="0" y="-130" width="100" height="130" />
+                <g transform="translate(34 -82) scale(1.35)">
+                  <path class="iso-sheet-icon" d="M6 3h8l4 4v14H6z M14 3v4h4 M9 14l2 2 4-4.5" />
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="bento-copy">
+            <h3>Proof on every claim</h3>
+            <p>Each dispute goes out with the POD, BOL or promo agreement that backs it.</p>
+          </div>
+        </article>
+      </div>
+
+<style>
+/*
+ * Bento of white cards: a tall graph on the left, two cards beside it, a wide card under
+ * those, then a row of three. Each card is a drawing over a faint isometric grid, then copy.
+ */
+.bento {
+  --bento-line: rgb(20 20 20 / 16%);
+  --bento-label: rgb(20 20 20 / 46%);
+  --bento-tint: rgb(226 70 31 / 8%);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 64px;
+}
+
+.bento-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgb(20 20 20 / 8%);
+  border-radius: var(--radius-lg);
+  background: #fff;
+}
+
+.bento-tall {
+  grid-row: span 2;
+}
+
+.bento-wide {
+  grid-column: span 2;
+  flex-direction: row;
+  align-items: center;
+}
+
+.bento-art {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+/* The faint iso grid, fading out toward the copy. */
+.bento-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(30deg, transparent 0 47px, rgb(20 20 20 / 5%) 47px 48px),
+    repeating-linear-gradient(150deg, transparent 0 47px, rgb(20 20 20 / 5%) 47px 48px);
+  -webkit-mask-image: linear-gradient(#000 40%, transparent);
+  mask-image: linear-gradient(#000 40%, transparent);
+  pointer-events: none;
+}
+
+.bento-tall .bento-art {
+  flex: 1;
+  min-height: 300px;
+}
+
+.bento-wide .bento-art {
+  flex: none;
+  align-self: stretch;
+  width: 34%;
+  height: auto;
+  min-height: 160px;
+}
+
+.bento-copy {
+  padding: 4px 24px 24px;
+}
+
+.bento-tall .bento-copy {
+  padding-top: 0;
+}
+
+.bento-wide .bento-copy {
+  padding: 24px 32px;
+}
+
+.section .bento-copy h3 {
+  font: 500 16px / 1.4 var(--font-sans);
+  letter-spacing: 0;
+}
+
+.section .bento-copy p {
+  max-width: 40ch;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.bento-graph,
+.bento-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Shared strokes for the drawings. */
+.bento-svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.bento-svg text {
+  font: 500 12px var(--font-sans);
+}
+
+.iso-face {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 1 2;
+}
+
+.iso-shade {
+  fill: #f6f5f2;
+}
+
+.iso-screen,
+.tile-vermilion {
+  fill: var(--vermilion);
+}
+
+.iso-screen-web {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 1;
+  stroke-opacity: 0.7;
+}
+
+.iso-ink,
+.tile-ink {
+  fill: var(--ink);
+}
+
+.iso-vents {
+  stroke: var(--ink);
+  stroke-opacity: 0.45;
+  stroke-dasharray: 1.5 2.5;
+}
+
+.iso-label text {
+  fill: var(--bento-label);
+}
+
+.iso-label .is-strong {
+  fill: var(--ink);
+}
+
+.bento-svg .iso-queue text {
+  font-size: 13px;
+}
+
+.iso-label .is-faint {
+  fill: rgb(20 20 20 / 30%);
+}
+
+.iso-label .is-answer {
+  fill: var(--vermilion);
+}
+
+.iso-bracket {
+  fill: none;
+  stroke: var(--vermilion);
+  stroke-width: 1.2;
+}
+
+.iso-card {
+  fill: #f6f5f2;
+  stroke: var(--ink);
+  stroke-dasharray: 1 2;
+}
+
+.bento-svg .iso-query {
+  fill: var(--ink);
+  font-size: 13px;
+}
+
+.tile-line {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-opacity: 0.5;
+}
+
+.tile-glyph-paper,
+.tile-glyph-ink {
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tile-glyph-paper {
+  stroke: var(--paper);
+}
+
+.tile-glyph-ink {
+  stroke: var(--ink);
+}
+
+.iso-link {
+  fill: none;
+  stroke: var(--ink);
+  stroke-dasharray: 3 3;
+}
+
+.iso-link.is-short {
+  stroke: var(--vermilion);
+}
+
+.iso-cube {
+  fill: #fff;
+  stroke: var(--bento-line);
+}
+
+.iso-cube path {
+  fill: none;
+}
+
+.iso-cube.is-short {
+  fill: var(--bento-tint);
+  stroke: var(--vermilion);
+}
+
+.bento-svg .iso-tag {
+  fill: var(--ink);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+
+.bento-svg .iso-tag.is-short {
+  fill: var(--vermilion);
+}
+
+.iso-chip {
+  fill: rgb(20 20 20 / 6%);
+}
+
+.iso-chip.is-hot {
+  fill: var(--bento-tint);
+}
+
+.iso-label .iso-chip-text {
+  fill: var(--ink);
+  font-size: 10px;
+}
+
+.iso-label .iso-chip-text.is-hot {
+  fill: var(--vermilion);
+}
+
+.iso-trail {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-dasharray: 1 3;
+  stroke-linecap: round;
+}
+
+.iso-dot {
+  fill: var(--vermilion);
+}
+
+.iso-sheet {
+  fill: var(--bento-tint);
+  stroke: var(--vermilion);
+  stroke-dasharray: 4 3;
+}
+
+.iso-sheet-icon {
+  fill: none;
+  stroke: var(--vermilion);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Two columns on tablets: the graph and the wide card take a full row each. */
+@media (max-width: 960px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bento-tall {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+
+  .bento-tall .bento-art {
+    min-height: 340px;
+  }
+
+  /* Seven cards in two columns leave one over: the last takes the full row. */
+  .bento-card:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bento-tall,
+  .bento-wide,
+  .bento-card:last-child {
+    grid-column: auto;
+  }
+
+  .bento-wide {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bento-wide .bento-art {
+    width: auto;
+    height: 200px;
+  }
+
+  .bento-wide .bento-copy {
+    padding: 4px 24px 24px;
+  }
+}
+</style>

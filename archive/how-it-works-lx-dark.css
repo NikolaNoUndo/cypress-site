@@ -1,0 +1,396 @@
+/*
+ * The step's screen: a dark app view in the tile colours of Learns, cut off at the photo's bottom
+ * edge. Dense 13px type, hairline rules, grey secondary text; vermilion only for what is
+ * happening now. All corners square.
+ */
+.lx {
+  --muted: rgb(243 242 239 / 56%);
+  --faint: rgb(243 242 239 / 36%);
+  --rule: var(--tile-line);
+  position: absolute;
+  right: 28px;
+  bottom: 0;
+  left: 28px;
+  height: 72%;
+  overflow: hidden;
+  border: 1px solid var(--tile-line);
+  border-bottom: 0;
+  background: var(--tile);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 35%);
+  color: var(--paper);
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.01em;
+}
+
+.lx svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Undo the section's paragraph style inside the screen. */
+.lx :where(p) {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.lx b {
+  font-weight: 500;
+}
+
+/* The Cypress mark, a small paper square. */
+.lx .lx-mark {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  stroke: none;
+}
+
+.lx .lx-mark svg {
+  width: 11px;
+  height: 11px;
+  /* The logo is filled, not stroked like the line icons. */
+  fill: currentColor;
+  stroke: none;
+}
+
+/* The top bar: where you are on the left, a count or the window buttons on the right. */
+.lx-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+.lx-crumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+}
+
+.lx-crumb b {
+  color: var(--paper);
+}
+
+.lx-crumb em {
+  padding: 0 5px;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 11px;
+  font-style: normal;
+  line-height: 16px;
+}
+
+.lx-end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  color: var(--faint);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The case's status: a square half filled with vermilion, in progress. */
+.lx-status {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border: 1.5px solid var(--vermilion);
+  background: linear-gradient(90deg, var(--vermilion) 50%, transparent 50%);
+}
+
+.lx-body {
+  padding: 16px 16px 0;
+}
+
+.lx-title {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.lx-desc {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.lx code {
+  padding: 0 4px;
+  border: 1px solid var(--rule);
+  background: var(--tile-raised);
+  color: var(--paper);
+  font: 12px / 16px ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+.lx-label {
+  margin-top: 16px;
+  font-weight: 500;
+}
+
+/* Connect: one row per source, its type in grey and its state on the right. */
+.lx-list {
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+}
+
+.lx-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  /* Icon and name in from the vermilion edge of the live row. */
+  padding: 0 4px 0 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.lx-list svg {
+  color: var(--muted);
+}
+
+.lx-list small {
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.lx-state {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* A small square before the state: grey when connected, vermilion while it connects. */
+.lx-state::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--muted);
+}
+
+.lx-list .is-now {
+  background: var(--tile-raised);
+  box-shadow: inset 2px 0 var(--vermilion);
+}
+
+.lx-list .is-now svg,
+.lx-list .is-now .lx-state {
+  color: var(--vermilion);
+}
+
+.lx-list .is-now .lx-state::before {
+  background: var(--vermilion);
+}
+
+.lx-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  margin-top: 14px;
+  padding: 0 10px;
+  border: 1px solid var(--rule);
+  background: var(--tile-raised);
+  color: var(--faint);
+}
+
+.lx-input kbd {
+  margin-left: auto;
+  padding: 0 4px;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  font: 11px / 16px var(--font-sans);
+}
+
+/* Recover: the activity feed, grey lines with the actor in paper, then the agent's comment. */
+.lx-feed {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lx-feed li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.lx-feed span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lx-feed b {
+  color: var(--paper);
+}
+
+.lx-feed svg {
+  width: 13px;
+  height: 13px;
+  color: var(--faint);
+}
+
+.lx-comment {
+  margin-top: 10px;
+  padding: 10px 12px 0;
+  border: 1px solid var(--rule);
+  background: var(--tile-raised);
+}
+
+.lx-comment > p + p {
+  margin-top: 6px;
+}
+
+.lx-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lx-who small {
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.lx-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px -12px 0;
+  padding: 8px 12px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.lx-foot svg {
+  width: 13px;
+  height: 13px;
+  color: var(--vermilion);
+}
+
+.lx-foot b {
+  margin-right: 4px;
+  color: var(--paper);
+}
+
+/* Grow: the agent panel. Your question on the right, then the agent's work and answer. */
+.lx-ask {
+  width: fit-content;
+  max-width: 85%;
+  margin-left: auto;
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  background: var(--tile-raised);
+  font-weight: 500;
+}
+
+.lx-ctx {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.lx-ctx b {
+  color: var(--muted);
+}
+
+.lx-worked {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 12px;
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.lx-worked svg {
+  width: 11px;
+  height: 11px;
+}
+
+.lx-answer {
+  margin-top: 4px;
+}
+
+.lx-card {
+  margin-top: 10px;
+  border: 1px solid var(--rule);
+  background: var(--tile-raised);
+}
+
+.lx-card-head {
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.lx-card-head span {
+  margin-left: auto;
+  color: var(--vermilion);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lx-card ul {
+  margin: 0;
+  padding: 4px 10px 6px;
+  list-style: none;
+}
+
+/* Each use: a name, a thin bar for its share, and the amount. */
+.lx-card li {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 10px;
+  height: 26px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.lx-card li i {
+  width: var(--w);
+  height: 4px;
+  background: var(--paper-22);
+}
+
+.lx-card li:first-child i {
+  background: var(--vermilion);
+}
+
+.lx-card li b {
+  color: var(--paper);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+

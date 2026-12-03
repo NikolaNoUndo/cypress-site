@@ -1,0 +1,94 @@
+<!-- How it works with light app-home screens (prompt box, icon tiles, chips). From dark-grid.html. -->
+    <section class="section section-paper" id="how-it-works" aria-labelledby="how-title">
+      <div class="section-head" data-reveal>
+        <h2 class="section-title section-title-wide" id="how-title">Connect. Recover. Grow.</h2>
+      </div>
+      <!--
+        One photo per step with a Cypress screen rising from its bottom edge. The screens are set
+        like a light app home (prompt box, icon tiles, activity rows, inline stats, suggestion chips),
+        and the vermilion corner squares are a selection frame on what Cypress is working on now.
+        Swap a photo by changing its src. Amounts are illustrative. Earlier versions are in
+        archive/how-it-works-cards-v1.*, archive/how-it-works-iso.* and archive/how-it-works-photos.*.
+      -->
+      <ol class="steps">
+        <li class="step" data-reveal>
+          <div class="step-media" aria-hidden="true">
+            <img class="step-photo" src="./src/assets/how-it-works/connect-chapel.jpg" alt="" loading="lazy" />
+            <div class="ap ap-connect">
+              <p class="ap-title">What should Cypress connect?</p>
+              <div class="ap-prompt">
+                <span class="ap-placeholder">Connect our Walmart Retail Link…</span>
+                <div class="ap-tools">
+                  <i class="ap-icon"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" /></svg></i>
+                  <span class="ap-chip ap-chip-dashed"><svg viewBox="0 0 16 16"><path d="M3 2.5h10v11H3zM5.5 5.5h5M5.5 8h5M5.5 10.5h3" /></svg>Use a template</span>
+                  <i class="ap-send"><svg viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4" /></svg></i>
+                </div>
+              </div>
+              <ul class="ap-tiles">
+                <li class="is-on"><i><svg viewBox="0 0 16 16"><ellipse cx="8" cy="4" rx="5" ry="2" /><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2" /></svg></i>ERP</li>
+                <li class="is-on"><i><svg viewBox="0 0 16 16"><path d="M2.5 5.5h10L10 3M13.5 10.5h-10L6 13" /></svg></i>EDI</li>
+                <li class="is-on"><i><svg viewBox="0 0 16 16"><path d="M2 6.5 3.5 3h9L14 6.5zM3 6.5V13h10V6.5M6.5 13V9.5h3V13" /></svg></i>Portals</li>
+                <li class="is-picked"><i><svg viewBox="0 0 16 16"><path d="M2 9l2-5.5h8L14 9v4H2zM2 9h3.5l1 2h3l1-2H14" /></svg></i>Inbox</li>
+              </ul>
+              <p class="ap-note">3 connected <span>·</span> Inbox connecting…</p>
+            </div>
+          </div>
+          <h3>Connect</h3>
+          <p>Link your ERP, EDI, retailer portals and inbox. Cypress reads what it needs and keeps your data yours.</p>
+        </li>
+        <li class="step" data-reveal>
+          <div class="step-media" aria-hidden="true">
+            <img class="step-photo" src="./src/assets/how-it-works/recover-lavender.jpg" alt="" loading="lazy" />
+            <div class="ap ap-recover">
+              <div class="ap-bar"><b>Case 4821</b><small>Walmart · Short ship</small></div>
+              <ul class="ap-stats">
+                <li><b>$3,240</b> disputed</li>
+                <li><b>3</b> files</li>
+                <li><b>12d</b> open</li>
+              </ul>
+              <p class="ap-label">Agent activity</p>
+              <ul class="ap-rows">
+                <li><svg viewBox="0 0 16 16"><path d="M1.5 8.5h3l2-5 3 9 2-4h3" /></svg>Deduction found<time>2d ago</time></li>
+                <li><svg viewBox="0 0 16 16"><path d="M4 1.5h5.5L12.5 4.5v10H4zM9.5 1.5v3h3" /></svg>Backup pulled<time>1d ago</time></li>
+                <li class="is-now"><svg viewBox="0 0 16 16"><path d="M2 8l12-6-4 12-2.5-4.5z" /></svg>Dispute filed<time>just now</time></li>
+              </ul>
+              <div class="ap-chips">
+                <span><svg viewBox="0 0 16 16"><path d="M8 2l1.3 4.7L14 8l-4.7 1.3L8 14l-1.3-4.7L2 8l4.7-1.3z" /></svg>Show the backup</span>
+                <span><svg viewBox="0 0 16 16"><path d="M8 2l1.3 4.7L14 8l-4.7 1.3L8 14l-1.3-4.7L2 8l4.7-1.3z" /></svg>Draft a follow-up</span>
+              </div>
+            </div>
+          </div>
+          <h3>Recover with AI agents</h3>
+          <p>Agents find every deduction, pull the backup and file the dispute. They follow it until it's paid.</p>
+        </li>
+        <li class="step" data-reveal>
+          <div class="step-media" aria-hidden="true">
+            <img class="step-photo" src="./src/assets/how-it-works/grow-farmhouse.jpg" alt="" loading="lazy" />
+            <div class="ap ap-grow">
+              <p class="ap-label">Recovered, last 6 months</p>
+              <ul class="ap-stats">
+                <li><b>$184,200</b> recovered</li>
+                <li><b>41d</b> to cash</li>
+              </ul>
+              <!-- One bar a month: data-m is the month under it, --h its height. -->
+              <div class="ap-chart">
+                <span data-m="Jun" style="--h: 30%"></span>
+                <span data-m="Jul" style="--h: 46%"></span>
+                <span data-m="Aug" style="--h: 41%"></span>
+                <span data-m="Sep" style="--h: 64%"></span>
+                <span data-m="Oct" style="--h: 78%"></span>
+                <span class="is-picked" data-m="Nov" style="--h: 100%"></span>
+              </div>
+              <p class="ap-label">Put it to work</p>
+              <div class="ap-chips ap-chips-plain">
+                <span><svg viewBox="0 0 16 16"><path d="M2 5l6-3 6 3v7l-6 3-6-3zM2 5l6 3 6-3M8 8v7" /></svg>Inventory<b>$92k</b></span>
+                <span><svg viewBox="0 0 16 16"><path d="M2.5 6.5v3h2l5 3v-9l-5 3zM12 6a2.5 2.5 0 0 1 0 4" /></svg>Marketing<b>$54k</b></span>
+                <span><svg viewBox="0 0 16 16"><path d="M8 1.5c2.5 2 3.5 4.5 3 8l-3 2-3-2c-.5-3.5.5-6 3-8zM5 9.5 3 12v2l3-1.5M11 9.5l2 2.5v2l-3-1.5" /></svg>Next launch<b>$38k</b></span>
+              </div>
+            </div>
+          </div>
+          <h3>Grow</h3>
+          <p>Recovered cash lands back in your account. Ready for inventory, marketing and the next launch.</p>
+        </li>
+      </ol>
+    </section>

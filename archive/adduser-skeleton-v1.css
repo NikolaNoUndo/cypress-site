@@ -1,0 +1,211 @@
+/* Add Cypress rules before the add-user story (from src/sections.css). */
+/*
+ * Add Cypress: a grey panel with the title on top and an ERP users table cut off by
+ * the panel's bottom edge. Once it scrolls in, Add user is pressed and the Cypress row
+ * slides in at the top of the list.
+ */
+.adduser {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(48px, 7vw, 96px) clamp(16px, 8vw, 128px) 0;
+  overflow: hidden;
+  border-radius: 0;
+  /* Swap the photo by replacing src/assets/adduser-village.jpg (the abbey before it is still in
+     src/assets); the colour shows while it loads. */
+  background:
+    /* A soft paper wash up top so the title reads over the rock. */
+    linear-gradient(rgb(243 242 239 / 62%), rgb(243 242 239 / 0%) 52%),
+    var(--panel-strong) url('./assets/adduser-village.jpg') 50% 40% / cover no-repeat;
+  text-align: center;
+}
+
+/*
+ * Once the hatched gutters show, the Add Cypress panel and the Industries cards run out to their
+ * lines on both sides.
+ */
+@media (min-width: 1360px) {
+  .adduser,
+  .bento {
+    margin-inline: -24px;
+  }
+}
+
+.adduser-title {
+  margin: 0;
+  font: 600 clamp(30px, 3.4vw, 48px) / 1.12 var(--font-display);
+  font-variation-settings: 'opsz' 20;
+  letter-spacing: -0.02em;
+}
+
+.adduser-card {
+  width: min(100%, 960px);
+  margin-top: clamp(40px, 5vw, 64px);
+  border: 1px solid var(--rule);
+  border-bottom: 0;
+  border-radius: 0;
+  background: var(--surface);
+  text-align: left;
+}
+
+.adduser-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.adduser-app {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.adduser-app b {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.adduser-app small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.adduser-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px 0 12px;
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.adduser-button svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.adduser-table {
+  padding: 8px 24px 0;
+  /* The list runs on past the panel's edge. */
+  mask-image: linear-gradient(#000 65%, transparent);
+}
+
+.adduser-row {
+  display: grid;
+  grid-template-columns: 1.1fr 0.8fr 1.5fr 0.7fr;
+  align-items: center;
+  gap: 24px;
+  min-height: 52px;
+  padding: 0 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+}
+
+.adduser-labels {
+  min-height: 44px;
+  border-top: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Grey bars standing in for the users already there. */
+.adduser-row > i {
+  width: var(--w);
+  height: 10px;
+  border-radius: 0;
+  background: rgb(20 20 20 / 7%);
+}
+
+.adduser-new {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.adduser-new > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.adduser-new .adduser-row {
+  background: rgb(226 70 31 / 6%);
+  box-shadow: inset 2px 0 var(--vermilion);
+}
+
+.adduser-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.adduser-status {
+  padding: 4px 8px;
+  border: 1px solid rgb(226 70 31 / 45%);
+  border-radius: 0;
+  color: var(--vermilion);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+}
+
+[data-reveal-ready] .adduser-new {
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 700ms cubic-bezier(0.2, 0.8, 0.2, 1) 1300ms;
+}
+
+[data-revealed] .adduser-new {
+  grid-template-rows: 1fr;
+}
+
+[data-revealed] .adduser-button {
+  animation: adduser-press 360ms ease 900ms;
+}
+
+@keyframes adduser-press {
+  50% {
+    background: #3a3a3a;
+    scale: 0.94;
+  }
+}
+
+
+/* Phone */
+  /* Status and access step aside so the user and role keep their room. */
+  .adduser-row {
+    grid-template-columns: 1.2fr 1fr;
+  }
+
+  .adduser-row > :nth-child(n + 3) {
+    display: none;
+  }
+
+  .adduser-table,
+  .adduser-head {
+    padding-inline: 14px;
+  }
+
+  .adduser-app small {
+    display: none;
+  }
+
+
+/* Reduced motion */
+  [data-reveal-ready] :is(.adduser-new, .learn-body > *),
+  [data-revealed] .learn-memory svg {
+    transition: none;
+  }
+
+  [data-revealed] .adduser-button {
+    animation: none;
+  }

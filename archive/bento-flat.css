@@ -1,0 +1,270 @@
+/*
+ * Bento: a tall graph on the left, two cells beside it, a wide cell under those, then a row
+ * of three. Each cell is laid out like the Solutions cells (a plain panel, then the title and
+ * copy under it), redrawn for paper: line figures, or small product cards from How it works.
+ */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 12px;
+  margin-top: 64px;
+}
+
+.bento-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.bento-tall {
+  grid-row: span 2;
+}
+
+.bento-wide {
+  grid-column: span 2;
+}
+
+.bento-art {
+  display: grid;
+  place-items: center;
+  height: 280px;
+  padding: 24px;
+  overflow: hidden;
+  border-radius: var(--radius-btn);
+  background: var(--panel-strong);
+}
+
+.bento-art-graph {
+  position: relative;
+  flex: 1;
+  min-height: 420px;
+  padding: 0;
+}
+
+.bento-graph {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bento-copy h3 {
+  margin: 20px 0 0;
+  font: 500 16px / 1.4 var(--font-sans);
+  letter-spacing: 0;
+}
+
+.section .bento-copy p {
+  max-width: 44ch;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* The Solutions line figures, recoloured for paper: white boxes, ink lines, vermilion money. */
+.b-figure {
+  width: min(100%, 280px);
+  height: auto;
+  overflow: visible;
+}
+
+.b-figure-wide {
+  width: min(100%, 480px);
+}
+
+.bento .f-box,
+.bento .f-doc {
+  fill: #fff;
+  stroke: rgb(20 20 20 / 22%);
+}
+
+.bento .f-doc {
+  stroke: var(--vermilion);
+}
+
+.bento .f-wire {
+  stroke: rgb(20 20 20 / 18%);
+}
+
+.bento .f-line {
+  stroke: rgb(20 20 20 / 40%);
+}
+
+.bento .f-icon {
+  stroke: rgb(20 20 20 / 70%);
+}
+
+.bento .f-icon-paper {
+  stroke: var(--paper);
+}
+
+.bento .f-icon-hot {
+  stroke: var(--vermilion);
+}
+
+.b-ink-box {
+  fill: var(--ink);
+}
+
+.b-label {
+  fill: rgb(20 20 20 / 70%);
+  font: 500 12px var(--font-sans);
+  text-anchor: middle;
+}
+
+.b-label.is-hot {
+  fill: var(--vermilion);
+}
+
+/* Small product cards: white, a hairline and a soft shadow, as in How it works. */
+.b-ui {
+  width: min(100%, 320px);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: 0 10px 28px rgb(20 20 20 / 8%);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.b-ui small {
+  color: var(--muted);
+  font: 500 12px / 1.2 var(--font-sans);
+}
+
+.b-ui-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 16px 10px;
+  font-weight: 500;
+}
+
+.b-ui-head strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.b-rows > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.b-rows > div > span:nth-child(2) {
+  font-variant-numeric: tabular-nums;
+}
+
+.b-rows em {
+  min-width: 64px;
+  color: var(--muted);
+  font: 500 12px / 1 var(--font-sans);
+  font-style: normal;
+  text-align: right;
+}
+
+.b-rows .is-hot em {
+  color: var(--vermilion);
+}
+
+.b-queue > div > span:first-child {
+  font-weight: 500;
+}
+
+/* Status chips: outlined while in progress, filled vermilion where the money is moving. */
+.b-queue b {
+  min-width: 72px;
+  padding: 4px 8px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font: 500 12px / 1 var(--font-sans);
+  text-align: center;
+}
+
+.b-queue b.is-hot {
+  border-color: var(--vermilion);
+  background: var(--vermilion);
+  color: var(--paper);
+}
+
+.b-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.b-files .msg-file {
+  gap: 6px;
+  margin: 0;
+  padding: 6px 10px 6px 8px;
+}
+
+.b-files .msg-file svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Ask: a two-message thread from Learns, on white so it reads against the panel. */
+.b-thread {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 340px);
+}
+
+.b-thread .msg {
+  background: #fff;
+}
+
+.section .b-thread .msg p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.b-thread .msg-file {
+  margin-top: 10px;
+}
+
+@media (max-width: 960px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bento-tall {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+
+  /* Seven cells in two columns leave one over: the last takes the full row. */
+  .bento-card:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bento-tall,
+  .bento-wide,
+  .bento-card:last-child {
+    grid-column: auto;
+  }
+
+  .bento-art {
+    height: auto;
+    min-height: 240px;
+  }
+
+  .bento-art-graph {
+    min-height: 440px;
+  }
+}

@@ -1,0 +1,14 @@
+<svg width="361" height="767" viewBox="0 0 361 767" fill="none" xmlns="http://www.w3.org/2000/svg">
+<line x1="181" y1="0" x2="181" y2="448" stroke-width="2" stroke="#2B2B2A"/>
+<path d="M166 462.5C166 454.492 172.492 448 180.5 448C188.508 448 195 454.492 195 462.5V484H166V462.5Z" fill="#2B2B2A"/>
+<path d="M166 484H195L361 767H0L166 484Z" fill="url(#lamp-long-light)"/>
+<rect x="164.5" y="477.5" width="32" height="4" rx="2" fill="#141414" stroke="#2B2B2A"/>
+<rect x="164.5" y="470.5" width="32" height="4" rx="2" fill="#141414" stroke="#2B2B2A"/>
+<path d="M173 484H189C189 486.209 187.209 488 185 488H177C174.791 488 173 486.209 173 484Z" fill="#D9D9D9"/>
+<defs>
+<linearGradient id="lamp-long-light" x1="180.5" y1="484" x2="180.5" y2="767" gradientUnits="userSpaceOnUse">
+<stop stop-color="#D9D9D9" stop-opacity="0.3"/>
+<stop offset="1" stop-color="#141414" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

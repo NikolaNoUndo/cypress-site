@@ -1,0 +1,244 @@
+/* Learns with the photo panels and grey message boxes, before the row-style screens. */
+/*
+ * Learns: the statement on the left, two short threads on the right. One case is
+ * approved, one corrected, and each ends with what the agent keeps for next time.
+ */
+.learn {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.learn-title {
+  max-width: 16ch;
+  margin: 0;
+  font: 600 clamp(30px, 3vw, 44px) / 1.12 var(--font-display);
+  font-variation-settings: 'opsz' 20;
+  letter-spacing: -0.02em;
+}
+
+.learn-lede {
+  max-width: 36ch;
+  margin: 16px 0 0;
+  color: var(--faint);
+  font: 400 17px / 1.5 var(--font-sans);
+}
+
+.learn-threads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/*
+ * Each thread is a light Cypress screen rising from a photo and cut off at its bottom edge, like the
+ * steps in How it works. The screen carries the paper tokens so it reads the same on the ink.
+ */
+.learn-thread {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 480px;
+  padding: 96px 28px 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--panel-strong);
+}
+
+.learn-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.learn-card {
+  --muted: rgb(20 20 20 / 64%);
+  --rule: rgb(20 20 20 / 12%);
+  --panel-strong: rgb(20 20 20 / 4.5%);
+  position: relative;
+  flex: 1;
+  border: 1px solid var(--rule);
+  border-bottom: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: #fbfaf8;
+  box-shadow: 0 12px 40px rgb(20 20 20 / 18%);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.learn-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 18px 22px;
+}
+
+/* On the light screen the messages sit in soft grey boxes, and the marks go back to ink. */
+.learn-card .msg {
+  background: var(--panel-strong);
+  box-shadow: none;
+}
+
+.learn-card .msg-file {
+  border: 1px solid var(--rule);
+  background: #fff;
+}
+
+.learn-card .agent-mark {
+  background: var(--ink);
+  color: var(--paper);
+  stroke: none;
+}
+
+.learn-card .learn-verdict:not(.is-no) svg {
+  background: var(--ink);
+  stroke: var(--paper);
+}
+
+.learn-thread + .learn-thread {
+  --lag: 500ms;
+}
+
+.msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: 0 1px 0 rgb(20 20 20 / 6%);
+}
+
+.section .msg p {
+  margin: 4px 0 0;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+
+.msg-avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.msg-avatar-user {
+  background: #d9d5cc;
+  color: var(--ink);
+}
+
+.msg-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 8px 12px 8px 10px;
+  border-radius: var(--radius-md);
+  background: var(--panel-strong);
+}
+
+.msg-file svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+.msg-file b {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.msg-file small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Approved or corrected, between the agent's question and your answer. */
+.learn-verdict {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  align-self: center;
+}
+
+.learn-verdict::before {
+  content: '';
+  width: 1px;
+  height: 12px;
+  background: var(--rule);
+}
+
+.learn-verdict svg {
+  width: 22px;
+  height: 22px;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  background: var(--ink);
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 1.8;
+}
+
+.learn-verdict.is-no svg {
+  background: var(--vermilion);
+}
+
+.learn-memory {
+  display: flex;
+  align-items: center;
+  align-self: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.learn-memory svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+/* The thread plays out one message at a time once it scrolls in. */
+[data-reveal-ready] .learn-body > * {
+  opacity: 0;
+  translate: 0 8px;
+  transition:
+    opacity 450ms ease calc(var(--in, 200ms) + var(--lag, 0ms)),
+    translate 450ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--in, 200ms) + var(--lag, 0ms));
+}
+
+[data-revealed] .learn-body > * {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.learn-body > :nth-child(2) { --in: 800ms; }
+.learn-body > :nth-child(3) { --in: 1200ms; }
+.learn-body > :nth-child(4) { --in: 1700ms; }
+.learn-body > :nth-child(5) { --in: 2200ms; }
+
+[data-revealed] .learn-memory svg {
+  stroke: var(--vermilion);
+  transition: stroke 300ms ease calc(2600ms + var(--lag, 0ms));
+}

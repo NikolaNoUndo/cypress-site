@@ -1,0 +1,176 @@
+<!-- Industries bento before the card stories: CSS loops only (march, match, drift), static chart. -->
+    <section class="section section-paper" id="industries" aria-labelledby="industries-title">
+      <div class="audiences-head" data-reveal>
+        <h2 class="section-title" id="industries-title">Built for CPG brands and wholesalers.</h2>
+        <p>Across the US, wherever your products ship, Cypress works the deductions and remittances that come back.</p>
+      </div>
+      <!--
+        A compact bento in the isometric style of the hex figures, every card drawn on the same
+        faint hex floor. The wide card is a static chart of cash recovered each month, drawn by
+        src/bento-chart.ts (the old honeycomb is in archive/). Beside it, Ask; under them, one
+        figure per step. Names and amounts are illustrative.
+      -->
+      <div class="bento" data-reveal>
+        <!-- Shared by the isometric cards: a faint hex floor laid flat, and a fade to the card's edges. -->
+        <svg class="bento-defs" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <pattern id="bento-floor" width="42" height="24.25" patternUnits="userSpaceOnUse" patternTransform="matrix(0.894 -0.447 0.894 0.447 0 0)">
+              <path d="M0 12.12L7 0H21L28 12.12L21 24.25H7ZM28 12.12H42" fill="none" stroke="#141414" stroke-opacity="0.13" stroke-dasharray="2 2" />
+            </pattern>
+            <radialGradient id="bento-fade-g" cx="0.5" cy="0.5" r="0.62">
+              <stop offset="0.45" stop-color="#fff" />
+              <stop offset="1" stop-color="#fff" stop-opacity="0" />
+            </radialGradient>
+            <mask id="bento-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="232">
+              <rect width="420" height="232" fill="url(#bento-fade-g)" />
+            </mask>
+          </defs>
+        </svg>
+
+        <article class="bento-card bento-wide">
+          <div class="bento-art bento-art-iso" aria-hidden="true">
+            <svg class="b-iso bento-chart"></svg>
+          </div>
+          <div class="bento-copy">
+            <h3>Cash back, month after month</h3>
+            <p>What came back each month, from $12,400 in March to $41,600 in November.</p>
+          </div>
+        </article>
+
+        <!-- Ask: the question laid on the floor among the records, and the one record that answers it. -->
+        <article class="bento-card">
+          <div class="bento-art bento-art-iso" aria-hidden="true">
+            <svg class="b-iso" viewBox="0 0 420 232" preserveAspectRatio="xMidYMid slice">
+              <rect width="420" height="232" fill="url(#bento-floor)" mask="url(#bento-fade)" />
+              <g mask="url(#bento-fade)">
+                <g transform="matrix(0.894 -0.447 0.894 0.447 50 150)">
+                  <text class="iso-label" x="0" y="64">promo 22-B</text>
+                  <text class="iso-label" x="72" y="84">Denver DC</text>
+                  <text class="iso-label" x="204" y="62">48 cases</text>
+                  <text class="iso-label" x="16" y="118">invoice 88213</text>
+                  <text class="iso-label" x="248" y="118">BOL 9081</text>
+                  <path class="iso-link iso-march" d="M180 30V100" />
+                  <polygon class="iso-plane" points="0,15 10,0 200,0 210,15 200,30 10,30" />
+                  <text class="iso-text" x="17" y="19">Q: why did Target short-pay?</text>
+                  <polygon class="iso-chip-hot" points="130,113 138,100 222,100 230,113 222,126 138,126" />
+                  <text class="iso-text iso-text-on" x="148" y="117">Signed POD</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="bento-copy">
+            <h3>Ask, don't dig</h3>
+            <p>Ask why a customer short-paid and get the answer with the documents behind it.</p>
+          </div>
+        </article>
+
+        <!-- Fig. 01: each portal feeds the one block of deductions. -->
+        <article class="bento-card">
+          <div class="bento-art bento-art-iso" aria-hidden="true">
+            <svg class="b-iso" viewBox="0 0 420 232" preserveAspectRatio="xMidYMid slice">
+              <rect width="420" height="232" fill="url(#bento-floor)" mask="url(#bento-fade)" />
+              <g class="iso-feeds">
+                <path class="iso-link iso-march" d="M92 62L210 120" />
+                <path class="iso-link iso-march" d="M326 54L210 120" />
+                <path class="iso-link iso-march" d="M78 176L210 120" />
+                <path class="iso-link iso-march" d="M344 170L210 120" />
+                <path class="iso-link iso-march" d="M214 26L210 120" />
+              </g>
+              <g class="iso-block">
+                <path class="hive-wall" d="M174 112L192 130V160L174 142ZM192 130H228V160H192ZM228 130L246 112V142L228 160Z" />
+                <path class="hive-line" d="M174 119.5L192 137.5H228L246 119.5M174 127L192 145H228L246 127M174 134.5L192 152.5H228L246 134.5" />
+                <polygon class="hive-top is-flag" points="174,112 192,94 228,94 246,112 228,130 192,130" />
+                <path class="hive-flag-lines" d="M190.5 102.25L214.5 114.25M198 106L222 118M211.5 112.75L223.5 118.75" />
+              </g>
+              <g transform="translate(52 73) matrix(0.894 -0.447 0.894 0.447 0 0)">
+                <polygon class="iso-chip" points="0,10 8,0 62,0 70,10 62,20 8,20" /><text class="iso-text" x="12" y="14">Walmart</text>
+              </g>
+              <g transform="translate(286 65) matrix(0.894 -0.447 0.894 0.447 0 0)">
+                <polygon class="iso-chip" points="0,10 8,0 62,0 70,10 62,20 8,20" /><text class="iso-text" x="12" y="14">Kroger</text>
+              </g>
+              <g transform="translate(38 187) matrix(0.894 -0.447 0.894 0.447 0 0)">
+                <polygon class="iso-chip" points="0,10 8,0 62,0 70,10 62,20 8,20" /><text class="iso-text" x="12" y="14">Target</text>
+              </g>
+              <g transform="translate(304 181) matrix(0.894 -0.447 0.894 0.447 0 0)">
+                <polygon class="iso-chip" points="0,10 8,0 62,0 70,10 62,20 8,20" /><text class="iso-text" x="12" y="14">UNFI</text>
+              </g>
+              <g transform="translate(174 37) matrix(0.894 -0.447 0.894 0.447 0 0)">
+                <polygon class="iso-chip" points="0,10 8,0 62,0 70,10 62,20 8,20" /><text class="iso-text" x="12" y="14">KeHE</text>
+              </g>
+            </svg>
+          </div>
+          <div class="bento-copy">
+            <h3>Deductions pulled from retailer portals</h3>
+            <p>Walmart, Kroger, Target and your distributors, collected every day.</p>
+          </div>
+        </article>
+
+        <!-- Fig. 02: the deduction and its proof of delivery side by side; the matching line is linked and checked. -->
+        <article class="bento-card">
+          <div class="bento-art bento-art-iso" aria-hidden="true">
+            <svg class="b-iso" viewBox="0 0 420 232" preserveAspectRatio="xMidYMid slice">
+              <rect width="420" height="232" fill="url(#bento-floor)" mask="url(#bento-fade)" />
+              <g transform="matrix(0.894 -0.447 0.894 0.447 60 128)">
+                <!-- Each sheet has one corner cut: the deduction its top right, the proof its bottom right. -->
+                <polygon class="iso-sheet" points="0,0 130,0 150,20 150,80 0,80" />
+                <polygon class="iso-sheet-head" points="0,0 130,0 148,18 0,18" />
+                <text class="iso-text iso-text-on" x="8" y="13">Deduction #2041</text>
+                <text class="iso-label" x="8" y="36">Target · short ship</text>
+                <text class="iso-text iso-text-hot" x="8" y="54">$1,200</text>
+                <text class="iso-text" x="8" y="71">48 cases short</text>
+
+                <polygon class="iso-sheet" points="0,100 150,100 150,160 130,180 0,180" />
+                <rect class="iso-sheet-band" y="100" width="150" height="18" />
+                <text class="iso-text" x="8" y="113">Proof of delivery</text>
+                <text class="iso-label" x="8" y="136">Target DC · Denver</text>
+                <text class="iso-text" x="8" y="154">48 / 48 cases</text>
+                <text class="iso-label" x="8" y="171">Signed 03/14</text>
+
+                <path class="iso-match" pathLength="1" d="M108 68C178 68 178 150 102 150" />
+              </g>
+              <!-- The check: a short hex token standing on the matching line, its check laid on the top face. -->
+              <g class="iso-badge">
+                <path class="hive-wall" d="M280 97L290 107V115L280 105ZM290 107H310V115H290ZM310 107L320 97V105L310 115Z" />
+                <polygon class="iso-badge-hex" points="280,97 290,87 310,87 320,97 310,107 290,107" />
+                <path class="iso-badge-check" transform="translate(300 97) scale(1 0.577)" d="M-8 0L-2.5 5.5L8 -5.5" />
+              </g>
+            </svg>
+          </div>
+          <div class="bento-copy">
+            <h3>Each line matched to its document</h3>
+            <p>Every deduction tied to the invoice, PO or proof of delivery behind it.</p>
+          </div>
+        </article>
+
+        <!-- Fig. 03: the disputes run past, each with its status; the paid ones show what came back. -->
+        <article class="bento-card">
+          <div class="bento-art bento-art-iso" aria-hidden="true">
+            <svg class="b-iso" viewBox="0 0 420 232" preserveAspectRatio="xMidYMid slice">
+              <rect width="420" height="232" fill="url(#bento-floor)" mask="url(#bento-fade)" />
+              <g mask="url(#bento-fade)">
+                <g transform="matrix(0.894 -0.447 0.894 0.447 24 112)">
+                  <g class="iso-drift">
+                    <g><text class="iso-label" x="0" y="-132">#2031</text><text class="iso-text" x="40" y="-132">UNFI · unsaleables</text><polygon class="iso-chip-hot" points="178,-136 186,-146 250,-146 258,-136 250,-126 186,-126" /><text class="iso-text iso-text-on" x="190" y="-132">+$410</text></g>
+                    <g><text class="iso-label" x="0" y="-88">#2027</text><text class="iso-text" x="40" y="-88">KeHE · pricing</text><polygon class="iso-chip" points="178,-92 186,-102 250,-102 258,-92 250,-82 186,-82" /><text class="iso-text" x="190" y="-88">Filed</text></g>
+                    <g><text class="iso-label" x="0" y="-44">#2024</text><text class="iso-text" x="40" y="-44">Costco · short ship</text><polygon class="iso-chip-hot" points="178,-48 186,-58 250,-58 258,-48 250,-38 186,-38" /><text class="iso-text iso-text-on" x="190" y="-44">+$3,240</text></g>
+                    <g><text class="iso-label" x="0" y="0">#2041</text><text class="iso-text" x="40" y="0">Target · short ship</text><polygon class="iso-chip" points="178,-4 186,-14 250,-14 258,-4 250,6 186,6" /><text class="iso-text" x="190" y="0">Filed</text></g>
+                    <g><text class="iso-label" x="0" y="44">#2038</text><text class="iso-text" x="40" y="44">Walmart · promo</text><polygon class="iso-chip-hot" points="178,40 186,30 250,30 258,40 250,50 186,50" /><text class="iso-text iso-text-on" x="190" y="44">+$2,400</text></g>
+                    <g><text class="iso-label" x="0" y="88">#2035</text><text class="iso-text" x="40" y="88">Kroger · pricing</text><polygon class="iso-chip-stone" points="178,84 186,74 250,74 258,84 250,94 186,94" /><text class="iso-text" x="190" y="88">In review</text></g>
+                    <g><text class="iso-label" x="0" y="132">#2031</text><text class="iso-text" x="40" y="132">UNFI · unsaleables</text><polygon class="iso-chip-hot" points="178,128 186,118 250,118 258,128 250,138 186,138" /><text class="iso-text iso-text-on" x="190" y="132">+$410</text></g>
+                    <g><text class="iso-label" x="0" y="176">#2027</text><text class="iso-text" x="40" y="176">KeHE · pricing</text><polygon class="iso-chip" points="178,172 186,162 250,162 258,172 250,182 186,182" /><text class="iso-text" x="190" y="176">Filed</text></g>
+                    <g><text class="iso-label" x="0" y="220">#2024</text><text class="iso-text" x="40" y="220">Costco · short ship</text><polygon class="iso-chip-hot" points="178,216 186,206 250,206 258,216 250,226 186,226" /><text class="iso-text iso-text-on" x="190" y="220">+$3,240</text></g>
+                    <g><text class="iso-label" x="0" y="264">#2041</text><text class="iso-text" x="40" y="264">Target · short ship</text><polygon class="iso-chip" points="178,260 186,250 250,250 258,260 250,270 186,270" /><text class="iso-text" x="190" y="264">Filed</text></g>
+                    <g><text class="iso-label" x="0" y="308">#2038</text><text class="iso-text" x="40" y="308">Walmart · promo</text><polygon class="iso-chip-hot" points="178,304 186,294 250,294 258,304 250,314 186,314" /><text class="iso-text iso-text-on" x="190" y="308">+$2,400</text></g>
+                    <g><text class="iso-label" x="0" y="352">#2035</text><text class="iso-text" x="40" y="352">Kroger · pricing</text><polygon class="iso-chip-stone" points="178,348 186,338 250,338 258,348 250,358 186,358" /><text class="iso-text" x="190" y="352">In review</text></g>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="bento-copy">
+            <h3>Disputes filed, cash returned</h3>
+            <p>Cypress files the dispute with the proof attached, and the money comes back.</p>
+          </div>
+        </article>
+      </div>
+    </section>

@@ -1,0 +1,166 @@
+/* The photo hero (Dec 1): .grid-hero, then the copy/print rules from src/dark-grid.css at the time. */
+.grid-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Stops short of the viewport (40px is the announce bar) so the top of the proof strip shows under it. */
+  min-height: max(680px, 100svh - 40px - 112px);
+  padding: 24px 16px 0;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+/* Copy on the left, the print on the right, centred in the height the hero has left. */
+.hero-body {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  gap: 64px;
+  flex: 1;
+  /* The nav's width, 24px inside the column's edge lines. */
+  width: min(1252px, 100% - 48px);
+  padding-block: 56px;
+}
+
+.grid-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.grid-copy h1 {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font: 600 clamp(44px, 5.2vw, 84px) / 1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.grid-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.grid-lede {
+  max-width: 440px;
+  margin: 28px 0 0;
+  color: var(--paper-66);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.1px;
+}
+
+.grid-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+/* A ledger row: three figures on one rule, split by thin lines. */
+.grid-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  max-width: 560px;
+  margin: 56px 0 0;
+  border-top: 1px solid var(--tile-line);
+}
+
+.grid-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  padding: 16px 16px 0;
+}
+
+.grid-stats div:first-child {
+  padding-left: 0;
+}
+
+.grid-stats div + div {
+  border-left: 1px solid var(--tile-line);
+}
+
+.grid-stats dd {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.6px;
+}
+
+.grid-stats dt {
+  color: var(--paper-66);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* The cypress print, shown whole so the tag lands on its tree. */
+.hero-print {
+  margin: 0;
+}
+
+.hero-plate {
+  position: relative;
+  aspect-ratio: 2560 / 2270;
+}
+
+.hero-plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* A label held up over a tree on a thin leader line. */
+.hero-tag {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  padding: 5px 9px;
+  background: var(--ink);
+  color: var(--paper-72);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 32px));
+}
+
+.hero-tag b {
+  color: var(--paper);
+  font-weight: 500;
+}
+
+.hero-tag::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 32px;
+  background: var(--ink);
+}
+
+.hero-print figcaption {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+  color: var(--paper-66);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.hero-print figcaption span {
+  flex: none;
+  color: var(--paper);
+}
+
+@media (max-width: 960px) {
+  .hero-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    padding-block: 48px 64px;
+  }
+}

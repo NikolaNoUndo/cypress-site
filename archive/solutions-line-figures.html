@@ -1,0 +1,132 @@
+    <section class="section section-ink solutions side-hatch" id="solutions" aria-labelledby="solutions-title">
+      <!--
+        A statement and links to each solution on top, then the three solutions side by side:
+        a panel with a line figure, then a caption. Amounts in the figures are illustrative.
+      -->
+      <div class="sol" data-reveal>
+        <div class="sol-head">
+          <div>
+            <h2 class="sol-title" id="solutions-title">One system for the cash you're owed.</h2>
+            <p class="sol-lede">AI agents recover your deductions, keep the books matched and put the cash back to work.</p>
+          </div>
+          <ul class="sol-links">
+            <li><a href="/solutions/deductions-recovery">Deductions recovery <span aria-hidden="true">›</span></a></li>
+            <li><a href="/solutions/reconciliation">Reconciliation <span aria-hidden="true">›</span></a></li>
+            <li><a href="/solutions/cash">Cash <span aria-hidden="true">›</span></a></li>
+          </ul>
+        </div>
+        <!--
+          Each panel is a line figure of what that solution does. Grey lines are routine work,
+          vermilion is the money Cypress chases. The figures use icons, not words, drawn on a
+          24px grid inside <g class="f-icon">. The first panel is twice as wide as the other two.
+        -->
+        <ul class="sol-grid">
+          <li class="sol-cell sol-cell-wide">
+            <div class="sol-art" aria-hidden="true">
+              <!-- Deductions run into the AI agent (sparkle), and the invalid one comes out paid (check). -->
+              <svg class="sol-figure" viewBox="0 0 360 150">
+                <g class="f-step" style="--d: 0ms">
+                  <path class="f-wire" d="M0 20H20C80 20 80 80 134 80M0 50H20C80 50 80 80 134 80M0 140H20C80 140 80 80 134 80" />
+                  <path class="f-hot" d="M0 80H134M0 110H20C80 110 80 80 134 80" />
+                </g>
+                <g class="f-step" style="--d: 250ms">
+                  <rect class="f-box" x="134" y="64" width="32" height="32" rx="4" />
+                  <g class="f-icon f-icon-paper" transform="translate(138 68)">
+                    <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" />
+                  </g>
+                </g>
+                <g class="f-step" style="--d: 500ms">
+                  <path class="f-hot" d="M166 80H294" />
+                  <rect class="f-hot-box" x="294" y="64" width="32" height="32" rx="4" />
+                  <g class="f-icon f-icon-paper" transform="translate(298 68)">
+                    <path d="M6.5 12.5l3.5 3.5L17.5 8.5" />
+                  </g>
+                </g>
+                <circle class="f-pulse" r="3"><animateMotion dur="2.4s" repeatCount="indefinite" path="M0 80H294" /></circle>
+              </svg>
+            </div>
+            <h3>Recover every invalid deduction.</h3>
+            <p>AI agents dispute short pays, promo deductions and chargebacks with the backup attached, then follow each one until it's paid.</p>
+          </li>
+          <li class="sol-cell">
+            <div class="sol-art" aria-hidden="true">
+              <!-- Payments (banknote) are matched to invoices (document); the one that comes up short is flagged (!). -->
+              <svg class="sol-figure sol-figure-sm" viewBox="0 0 200 160">
+                <defs>
+                  <g id="f-cash"><rect x="2" y="6" width="20" height="12" rx="2" /><circle cx="12" cy="12" r="2.5" /></g>
+                  <g id="f-invoice"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6" /></g>
+                </defs>
+                <!-- Left column: payments. Right column: invoices. -->
+                <g class="f-step" style="--d: 0ms">
+                  <rect class="f-box" x="0" y="0" width="32" height="32" rx="4" />
+                  <rect class="f-box" x="0" y="64" width="32" height="32" rx="4" />
+                  <rect class="f-box" x="0" y="128" width="32" height="32" rx="4" />
+                  <use class="f-icon" href="#f-cash" x="4" y="4" />
+                  <use class="f-icon" href="#f-cash" x="4" y="68" />
+                  <use class="f-icon" href="#f-cash" x="4" y="132" />
+                  <rect class="f-box" x="168" y="0" width="32" height="32" rx="4" />
+                  <rect class="f-box" x="168" y="64" width="32" height="32" rx="4" />
+                  <rect class="f-doc" x="168" y="128" width="32" height="32" rx="4" />
+                  <use class="f-icon" href="#f-invoice" x="172" y="4" />
+                  <use class="f-icon" href="#f-invoice" x="172" y="68" />
+                  <use class="f-icon f-icon-hot" href="#f-invoice" x="172" y="132" />
+                </g>
+                <!-- Matched pairs cross over to their invoice. -->
+                <g class="f-step" style="--d: 300ms">
+                  <path class="f-wire" d="M32 16C100 16 100 80 168 80M32 80C100 80 100 16 168 16" />
+                </g>
+                <!-- The short payment stops at the flag; the gap to its invoice is dashed. -->
+                <g class="f-step" style="--d: 600ms">
+                  <path class="f-hot" d="M32 144H84" />
+                  <path class="f-hot f-dashed" d="M116 144H168" />
+                  <rect class="f-hot-box" x="84" y="128" width="32" height="32" rx="4" />
+                  <g class="f-icon f-icon-paper" transform="translate(88 132)">
+                    <path d="M12 7v6M12 17h.01" />
+                  </g>
+                  <circle class="f-pulse" r="3"><animateMotion dur="1.6s" repeatCount="indefinite" path="M32 144H84" /></circle>
+                </g>
+              </svg>
+            </div>
+            <h3>Keep the books matched.</h3>
+            <p>Payments, remittances and invoices matched line by line, so the few that don't stand out with the reason.</p>
+          </li>
+          <li class="sol-cell">
+            <div class="sol-art" aria-hidden="true">
+              <!-- Recovered cash (banknote) waits behind your approval (person + check), then goes to inventory (box). -->
+              <svg class="sol-figure sol-figure-sm" viewBox="0 0 200 112">
+                <g class="f-step" style="--d: 0ms">
+                  <!-- Your approval, wired down to the switch. -->
+                  <rect class="f-box" x="84" y="0" width="32" height="32" rx="4" />
+                  <g class="f-icon" transform="translate(88 4)">
+                    <circle cx="9" cy="8" r="3.5" />
+                    <path d="M3 19a6 6 0 0 1 11-3.3M15.5 17.5l2 2 4-4" />
+                  </g>
+                  <path class="f-line f-dashed" d="M100 32V64" />
+                  <!-- Recovered cash, then the switch: a lever between two contacts. -->
+                  <rect class="f-box" x="0" y="64" width="32" height="32" rx="4" />
+                  <g class="f-icon f-icon-paper" transform="translate(4 68)">
+                    <rect x="2" y="6" width="20" height="12" rx="2" />
+                    <circle cx="12" cy="12" r="2.5" />
+                  </g>
+                  <path class="f-line" d="M32 80H72" />
+                  <circle class="f-box" cx="76" cy="80" r="4" />
+                  <circle class="f-box" cx="124" cy="80" r="4" />
+                  <path class="f-lever" d="M80 80H120" />
+                </g>
+                <!-- Once approved, the cash moves to inventory. -->
+                <g class="f-step" style="--d: 1200ms">
+                  <path class="f-hot" d="M128 80H168" />
+                  <rect class="f-hot-box" x="168" y="64" width="32" height="32" rx="4" />
+                  <g class="f-icon f-icon-paper" transform="translate(172 68)">
+                    <path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7zM4.5 7.7L12 12l7.5-4.3M12 12v8.5" />
+                  </g>
+                  <circle class="f-pulse" r="3"><animateMotion dur="2s" repeatCount="indefinite" path="M32 80H168" /></circle>
+                </g>
+              </svg>
+            </div>
+            <h3>Put the cash to work.</h3>
+            <p>Recovered cash tracked to the dollar, and moved only when you approve.</p>
+          </li>
+        </ul>
+      </div>
+    </section>

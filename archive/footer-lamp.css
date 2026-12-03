@@ -1,0 +1,45 @@
+/* Archived: the long hanging lamp over the footer's street (markup: <div class="footer-lamp"
+   aria-hidden="true"></div> as the footer's first child). Reduced motion turned its flicker off. */
+/*
+ * The long hanging lamp, hung from the footer's top edge just outside the right frame line (its cord
+ * 40px out), its light falling down onto the street. It sits under the footer's content and the
+ * street, and leaves when the margins get too narrow to hold it, as the hero's lamps do.
+ */
+.footer-lamp {
+  position: absolute;
+  top: 0;
+  left: calc(50% + min(650px, 50% - 16px) - 141px);
+  width: 361px;
+  height: 767px;
+  pointer-events: none;
+}
+
+.footer-lamp::before,
+.footer-lamp::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: center top / 100% 100% no-repeat;
+}
+
+.footer-lamp::before {
+  background-image: url('./assets/hero-lamp-long-light.svg');
+  animation: lamp-flicker 11s ease-in-out infinite;
+  animation-delay: -3s;
+}
+
+.footer-lamp::after {
+  background-image: url('./assets/hero-lamp-long.svg');
+}
+
+.footer > :not(.footer-lamp) {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 1099px) {
+  .footer-lamp {
+    display: none;
+  }
+}
+

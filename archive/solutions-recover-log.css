@@ -1,0 +1,27 @@
+/* Recover: the dispute log rolling up, each case moving from Filed to In review to paid. */
+.sk-recover {
+  mask-image: linear-gradient(to bottom, transparent 2%, #000 20%, #000 82%, transparent 98%);
+}
+
+.sk-list {
+  display: grid;
+  gap: 12px;
+}
+
+.sk-list li {
+  display: grid;
+  grid-template-columns: 52px 190px auto;
+  align-items: center;
+  gap: 12px;
+  height: 22px;
+  white-space: nowrap;
+}
+
+.sk-list li > span {
+  color: rgb(243 242 239 / 35%);
+}
+
+.sk-list li > b {
+  font-weight: 500;
+}
+

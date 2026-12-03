@@ -1,0 +1,3289 @@
+/* Sections below the dark hero. Shares the tokens in styles.css and dark-grid.css. */
+
+.section {
+  padding: clamp(80px, 10vw, 144px) max(16px, (100% - 1300px) / 2);
+}
+
+.section-paper {
+  --muted: rgb(20 20 20 / 64%);
+  --rule: rgb(20 20 20 / 12%);
+  --panel: rgb(20 20 20 / 3%);
+  --panel-strong: rgb(20 20 20 / 4.5%);
+  --surface: #fbfaf8;
+  --faint: rgb(20 20 20 / 42%);
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+}
+
+/* Back-to-back paper sections share one gap instead of stacking two. */
+.section-paper + .section-paper {
+  padding-top: 0;
+}
+
+/* Add `section-divider` to start a new topic: a full-width line and the usual top space. */
+.section-paper + .section-divider {
+  padding-top: clamp(80px, 10vw, 144px);
+  border-top: 1px solid var(--rule);
+}
+
+.section-ink {
+  --muted: var(--paper-66);
+  --rule: rgb(243 242 239 / 12%);
+  --panel: rgb(243 242 239 / 3%);
+  --panel-strong: rgb(243 242 239 / 4%);
+  --surface: rgb(243 242 239 / 6%);
+  --faint: rgb(243 242 239 / 42%);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* On ink the agent mark flips to paper so it still stands out. */
+.section-ink .agent-mark {
+  background: var(--paper);
+  color: var(--ink);
+  stroke: var(--ink);
+}
+
+/*
+ * Diagonal hatching in the side gutters, like the proof strip under the hero.
+ * Add `side-hatch` to any .section; the gutters only show once the screen is wider
+ * than the 1300px content column.
+ */
+.side-hatch {
+  --hatch-line: rgb(20 20 20 / 9%);
+  position: relative;
+}
+
+.section-ink.side-hatch {
+  --hatch-line: rgb(243 242 239 / 9%);
+}
+
+.side-hatch::before,
+.side-hatch::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  width: max(0px, (100% - 1300px) / 2 - 24px);
+  background: repeating-linear-gradient(135deg, transparent 0 9px, var(--hatch-line) 9px 10px);
+  pointer-events: none;
+}
+
+.side-hatch::before {
+  left: 0;
+  border-right: 1px solid var(--rule);
+}
+
+.side-hatch::after {
+  right: 0;
+  border-left: 1px solid var(--rule);
+}
+
+.section-title {
+  max-width: 18ch;
+  margin: 16px 0 0;
+  /* Every headline below the hero shares this size and setting (sol-, adduser- and learn-title too). */
+  font: 600 clamp(30px, 3vw, 44px) / 1.12 var(--font-display);
+  /* Text optical size: sturdier strokes than the thin, high-contrast display cut. */
+  font-variation-settings: 'opsz' 20;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* For short titles that should stay on one line where there's room. */
+.section-title-wide {
+  max-width: none;
+}
+
+.section-title:first-child {
+  margin-top: 0;
+}
+
+.section h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.3px;
+}
+
+.section :where(p) {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* How it works */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 64px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Photo card on top, then the step's title and copy, set like the Solutions captions. */
+.section .step > h3 {
+  margin: 20px 0 0;
+  font: 500 16px / 1.4 var(--font-sans);
+  letter-spacing: 0;
+}
+
+.section .step > p {
+  max-width: 40ch;
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/*
+ * The step's photo with a Cypress screen rising from its bottom edge, like the Learns cards.
+ * The light app-home screens are in archive/how-it-works-app-light.*.
+ */
+.step-media {
+  position: relative;
+  aspect-ratio: 5 / 6;
+  overflow: hidden;
+  border-radius: 0;
+  background: var(--surface);
+}
+
+.step-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*
+ * The step's screen: a light app view on the paper surface, cut off at the photo's bottom edge.
+ * Dense 13px type, hairline rules, grey secondary text; ink for the Cypress mark, vermilion only
+ * for what is happening now. All corners square. The dark version is in archive/how-it-works-lx-dark.*.
+ */
+.lx {
+  --muted: rgb(20 20 20 / 66%);
+  --faint: rgb(20 20 20 / 40%);
+  --rule: rgb(20 20 20 / 9%);
+  /* A grey wash for chips, inputs and your own message. */
+  --fill: rgb(20 20 20 / 4%);
+  position: absolute;
+  right: 28px;
+  bottom: 0;
+  left: 28px;
+  height: 72%;
+  overflow: hidden;
+  border: 1px solid rgb(20 20 20 / 10%);
+  border-bottom: 0;
+  background: #fbfaf8;
+  /* The window's soft shadow, then one more window stacked behind it: a step narrower and darker,
+     peeking out above its top edge (the negative spread insets it, the offset lifts it). */
+  box-shadow:
+    0 2px 6px rgb(20 20 20 / 8%),
+    0 24px 56px rgb(20 20 20 / 28%),
+    0 -24px 0 -14px #d3d1cc;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.03em;
+}
+
+.lx svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Undo the section's paragraph style inside the screen. */
+.lx :where(p) {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+
+.lx b {
+  font-weight: 500;
+}
+
+/* The Cypress mark, a small ink square. */
+.lx .lx-mark {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  stroke: none;
+}
+
+.lx .lx-mark svg {
+  width: 11px;
+  height: 11px;
+  /* The logo is filled, not stroked like the line icons. */
+  fill: currentColor;
+  stroke: none;
+}
+
+/* The top bar: where you are on the left, then a count and the window buttons on the right. */
+.lx-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 46px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--rule);
+  /* A shade darker than the window under it, like a title bar. */
+  background: #f1f0ec;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.lx .lx-top .lx-mark {
+  width: 20px;
+  height: 20px;
+}
+
+.lx .lx-top .lx-mark svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Minimise and close, the same on every screen; a hairline splits them from a count before them. */
+.lx-win {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lx-win:not(:first-child) {
+  padding-left: 10px;
+  border-left: 1px solid var(--rule);
+}
+
+.lx-crumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+}
+
+.lx-crumb b {
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
+}
+
+.lx-crumb em {
+  padding: 0 5px;
+  background: var(--fill);
+  color: var(--muted);
+  font-size: 11px;
+  font-style: normal;
+  line-height: 18px;
+}
+
+.lx-end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  color: var(--faint);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The case's status: a square half filled with vermilion, in progress. */
+.lx-status {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  border: 1.5px solid var(--vermilion);
+  background: linear-gradient(90deg, var(--vermilion) 50%, transparent 50%);
+}
+
+.lx-body {
+  padding: 18px 16px 0;
+}
+
+/* The Recover window rises a little higher, so its dispute comment shows whole. */
+.step:nth-child(2) .lx {
+  height: 75%;
+}
+
+/* The screen's title: body size, set apart only by its weight and ink colour. */
+.lx-title {
+  color: var(--ink);
+  font-size: inherit;
+  font-weight: 500;
+}
+
+.lx-desc {
+  margin-top: 4px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.lx code {
+  padding: 0 4px;
+  background: var(--fill);
+  color: var(--ink);
+  font: 500 12px / 16px var(--font-sans);
+}
+
+.lx-label {
+  margin-top: 18px;
+  font-weight: 500;
+}
+
+/* Connect: one row per source, its type in grey and its state on the right. */
+.lx-list {
+  margin: 14px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+}
+
+.lx-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  /* Icon and name in from the vermilion edge of the live row. */
+  padding: 0 4px 0 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.lx-list svg,
+.lx-input svg {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+
+/* The state as a tag, read at a glance from its icon: an ink check when connected, a vermilion ring
+   turning slowly while it connects. */
+.lx-state {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding: 0 7px 0 5px;
+  background: rgb(20 20 20 / 6%);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.lx-state::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  flex: none;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.5-5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.lx-list .is-now {
+  background: rgb(226 70 31 / 6%);
+  box-shadow: inset 2px 0 var(--vermilion);
+}
+
+.lx-list .is-now svg {
+  color: var(--vermilion);
+}
+
+.lx-list .is-now .lx-state {
+  background: rgb(226 70 31 / 12%);
+  color: var(--vermilion);
+}
+
+.lx-list .is-now .lx-state::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1.75A4.25 4.25 0 1 1 1.75 6' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+  animation: lx-connecting 1.6s linear infinite;
+}
+
+@keyframes lx-connecting {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lx-list .is-now .lx-state::before {
+    animation: none;
+  }
+}
+
+.lx-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  margin-top: 14px;
+  padding: 0 10px;
+  border: 1px solid var(--rule);
+  background: var(--fill);
+  color: var(--faint);
+}
+
+.lx-input kbd {
+  margin-left: auto;
+  padding: 0 4px;
+  border: 1px solid var(--rule);
+  background: #fbfaf8;
+  color: var(--muted);
+  font: 11px / 16px var(--font-sans);
+}
+
+/* Recover: the activity feed, grey lines with the actor in ink, then the agent's comment. */
+.lx-feed {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each line in near-ink so it reads, the actor in full ink, and the time pulled out to the right edge. */
+.lx-feed li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  color: rgb(20 20 20 / 78%);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.lx-feed span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lx-feed b {
+  color: var(--ink);
+}
+
+.lx-feed time {
+  margin-left: auto;
+  padding-left: 8px;
+  color: var(--faint);
+}
+
+.lx-feed svg {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+
+/* A card that sits up off the screen: the agent's comment, and the split in Grow. */
+.lx-comment,
+.lx-card {
+  border: 1px solid var(--rule);
+  background: #fbfaf8;
+  box-shadow: 0 1px 3px rgb(20 20 20 / 6%);
+}
+
+.lx-comment {
+  margin-top: 10px;
+  padding: 10px 12px 0;
+}
+
+.lx-comment > p + p {
+  margin-top: 6px;
+}
+
+.lx-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lx-who small {
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.lx-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px -12px 0;
+  padding: 8px 12px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.lx-foot svg {
+  width: 16px;
+  height: 16px;
+  color: var(--vermilion);
+}
+
+.lx-foot b {
+  margin-right: 4px;
+  color: var(--ink);
+}
+
+/* Grow: the agent panel. Your question on the right, then the agent's work and answer. */
+.lx-ask {
+  width: fit-content;
+  max-width: 85%;
+  margin-left: auto;
+  padding: 8px 10px;
+  background: var(--fill);
+  font-weight: 500;
+}
+
+.lx-ctx {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.lx-ctx b {
+  color: var(--muted);
+}
+
+.lx-ctx svg {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+
+.lx-answer {
+  margin-top: 12px;
+  text-wrap: pretty;
+}
+
+.lx-card {
+  margin-top: 10px;
+}
+
+.lx-card-head {
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.lx-card-head span {
+  margin-left: auto;
+  color: var(--vermilion);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lx-card ul {
+  margin: 0;
+  padding: 4px 10px 6px;
+  list-style: none;
+}
+
+/* Each use: a name, a thin bar for its share, and the amount. */
+.lx-card li {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 10px;
+  height: 26px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.lx-card li i {
+  width: var(--w);
+  height: 4px;
+  background: rgb(20 20 20 / 14%);
+}
+
+.lx-card li:first-child i {
+  background: var(--vermilion);
+}
+
+.lx-card li b {
+  color: var(--ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Learns' screens share these: the head row and the verdict tag. */
+.hw-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.hw-head b {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.hw-head small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hw-tag {
+  padding: 3px 8px;
+  border: 1px solid rgb(226 70 31 / 45%);
+  border-radius: 0;
+  color: var(--vermilion);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+}
+
+/*
+ * The window title bar across the top of Learns, like a Mac app: it sits on the section's top
+ * edge and reaches the hatched gutters' lines, so the section reads as the window under it.
+ */
+.win-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 52px;
+  /* Flush with the section's top edge. */
+  margin: calc(-1 * clamp(80px, 10vw, 144px)) calc(-1 * min(24px, max(16px, (100vw - 1300px) / 2)))
+    clamp(64px, 8vw, 112px);
+  padding: 0 16px;
+  border-block: 1px solid var(--tile-line);
+  background: var(--tile);
+}
+
+.win-dots {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+.win-dots i {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--wire);
+  border-radius: 0;
+}
+
+.win-tabs {
+  display: flex;
+  /* The whole strip after the dots, so the tab can be slid along it (src/win-tab.ts). */
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* The tab can be dragged left and right along the bar. */
+.win-tab.is-draggable {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.win-tab.is-dragging {
+  cursor: grabbing;
+}
+
+/* Let go, and it slides back to its place after the dots. */
+.win-tab.is-settling {
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.win-tab {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px 7px 8px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  color: var(--stone);
+  font: 500 14px / 1.2 var(--font-sans);
+  white-space: nowrap;
+}
+
+.win-tab.is-active {
+  border-color: var(--tile-line);
+  background: var(--tile-raised);
+  color: var(--paper);
+}
+
+/* The open tab's vermilion underline. */
+.win-tab.is-active::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  bottom: -1px;
+  left: 10px;
+  height: 2px;
+  border-radius: 0;
+  background: var(--vermilion);
+}
+
+/* The Cypress mark in the tab, a small paper square. */
+.win-logo.agent-mark {
+  width: 20px;
+  height: 20px;
+  border-radius: 0;
+}
+
+.win-logo.agent-mark svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Just a line at the bottom edge of Learns, out to the gutters' lines. */
+.win-bar.win-end {
+  height: 0;
+  margin-block: clamp(64px, 8vw, 112px) calc(-1 * clamp(80px, 10vw, 144px));
+  padding: 0;
+  border-bottom: 0;
+}
+
+/*
+ * win-frame: only the window is ink; the hatched gutters are paper, so the window sits on the
+ * page like the paper sections around it. The window runs the section's full height and spans
+ * the gutters' lines: the 1300px column plus 24px each side. A rule above and below the section
+ * runs the full width, closing the gutters off from the sections next to it.
+ */
+.section-ink.win-frame {
+  --hatch-line: rgb(20 20 20 / 9%);
+  border-block: 1px solid rgb(20 20 20 / 12%);
+  background:
+    linear-gradient(var(--ink) 0 0) 50% 0 / min(100%, 1348px) 100% border-box no-repeat,
+    var(--paper);
+}
+
+.win-frame::before,
+.win-frame::after {
+  border-color: rgb(20 20 20 / 12%);
+}
+/*
+ * What Cypress does: a statement with links to each solution, then the three solutions
+ * side by side, each a panel of cards over a short caption. The cards are HTML, so their
+ * text can be edited in dark-grid.html.
+ */
+.sol-head {
+  display: grid;
+  gap: 28px;
+}
+
+/* On wide screens the links sit at the bottom right, level with the lede's last line. */
+@media (min-width: 961px) {
+  .sol-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+
+.sol-title {
+  max-width: 30ch;
+  margin: 0;
+  font: 600 clamp(30px, 3vw, 44px) / 1.12 var(--font-display);
+  font-variation-settings: 'opsz' 20;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.sol-lede {
+  max-width: 52ch;
+  margin: 16px 0 0;
+  color: var(--stone);
+  font: 400 17px / 1.5 var(--font-sans);
+}
+
+.sol-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sol-links a {
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 0;
+  background: var(--tile-raised);
+  color: var(--paper-72);
+  font-size: 14px;
+  line-height: 1.4;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.sol-links a span {
+  color: var(--stone);
+  transition: translate 160ms ease;
+}
+
+.sol-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sol-cell {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The panel: a plain tile with the isometric figure bleeding to its edges. */
+.sol-art {
+  position: relative;
+  height: 352px;
+  overflow: hidden;
+  border-radius: 0;
+  background: var(--tile);
+}
+
+.sol-cell h3 {
+  margin: 20px 0 0;
+  font: 500 16px / 1.4 var(--font-sans);
+  letter-spacing: 0;
+}
+
+.sol-cell > p {
+  max-width: 40ch;
+  margin: 4px 0 0;
+  color: var(--stone);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/*
+ * The wireframe objects (scripts/gen-solutions-wire.mjs): opaque faces a step lighter than the tile,
+ * hairline paper edges, a fading floor grid, dashed arcs that slowly run, vermilion for the money.
+ */
+.wire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/*
+ * Crisp vector lines: every stroke stays its own pixel width however far the scene is scaled to
+ * fill its card, and the edges are solid colours, so a shared edge drawn twice doesn't darken.
+ */
+.wire :is(path, line, polyline, polygon, circle, ellipse, rect) {
+  vector-effect: non-scaling-stroke;
+  shape-rendering: geometricPrecision;
+}
+
+.wire :is(.w-l, .w-r, .w-t, .w-hot, .w-door, .w-dial) {
+  stroke: #8a8987;
+  stroke-width: 1;
+}
+
+.wire .w-l {
+  fill: #1f1f1e;
+}
+
+.wire .w-r {
+  fill: #252524;
+}
+
+.wire .w-t,
+.wire .w-door {
+  fill: #2c2c2a;
+}
+
+.wire .w-dial {
+  fill: #252524;
+}
+
+.wire .w-hot {
+  fill: var(--vermilion);
+  stroke: #f06a47;
+}
+
+.wire :is(.w-mark, .w-text, .w-grid, .w-guide, .w-arc, .w-dash, .w-hotline, .w-hotmark) {
+  fill: none;
+}
+
+.wire .w-mark {
+  stroke: rgb(243 242 239 / 18%);
+}
+
+.wire .w-hotmark {
+  stroke: rgb(255 255 255 / 55%);
+}
+
+.wire .w-text {
+  stroke: rgb(243 242 239 / 34%);
+  stroke-width: 1.5;
+}
+
+.wire .w-hotline {
+  stroke: var(--vermilion);
+  stroke-width: 2;
+}
+
+.wire .w-grid {
+  stroke: rgb(243 242 239 / 6%);
+}
+
+.wire .w-grid.is-hex {
+  stroke: rgb(243 242 239 / 12%);
+  stroke-dasharray: 1 2;
+  stroke-linecap: butt;
+}
+
+.wire .w-grid.is-major {
+  stroke: rgb(243 242 239 / 11%);
+}
+
+.wire .w-dash {
+  stroke: rgb(243 242 239 / 30%);
+  stroke-dasharray: 3 3;
+}
+
+.wire .w-handle {
+  fill: var(--tile);
+  stroke: rgb(243 242 239 / 45%);
+}
+
+.wire .w-guide {
+  stroke: rgb(243 242 239 / 40%);
+  stroke-dasharray: 2 3;
+}
+
+.wire .w-arc {
+  stroke: rgb(243 242 239 / 45%);
+  stroke-dasharray: 2 4;
+  animation: wire-flow 2.4s linear infinite;
+}
+
+.wire .w-end {
+  fill: var(--paper);
+}
+
+.wire .w-end.is-hot {
+  fill: var(--vermilion);
+}
+
+@keyframes wire-flow {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+/*
+ * The objects play their part when the pointer is on them (src/wire-objects.ts): the crate lid
+ * lifts, the printer prints, a vermilion dot carries the cash along the arcs, the coin drops, the
+ * agreement comes down onto the deduction. Only the objects take the pointer.
+ */
+.wire :is(.w-grid, .w-dash, .w-handle, .w-arc, .w-guide, .w-end, .w-traveler) {
+  pointer-events: none;
+}
+
+.wire [data-act] :is(.w-l, .w-r, .w-t, .w-door, .w-dial) {
+  transition: stroke 0.2s ease;
+}
+
+.wire [data-act].is-hover :is(.w-l, .w-r, .w-t, .w-door, .w-dial) {
+  stroke: rgb(243 242 239 / 80%);
+}
+
+.wire :is(.w-lid, .w-agreement) {
+  transition: transform 0.6s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.wire[data-hover='crates'] .w-lid {
+  transform: translateY(-12px);
+}
+
+/* Match: the agreement is grabbed and dragged onto the deduction; let go and it settles. */
+.wire .w-agreement {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M11.2525 3C11.8897 3 12.5666 3.20058 13.1011 3.65234C13.1963 3.73283 13.2826 3.82267 13.3648 3.91602C13.8013 3.68246 14.2872 3.57329 14.7525 3.57324C15.3895 3.57334 16.0658 3.77407 16.6001 4.22559C16.8306 4.42041 17.024 4.655 17.1724 4.92188C17.5231 4.78619 17.8933 4.72074 18.2515 4.7207C18.8887 4.72076 19.5657 4.92131 20.1001 5.37305C20.6564 5.84355 21.0005 6.54095 21.0005 7.38477V11.9717C21.0005 16.9736 16.8811 21 11.8355 21C8.83078 20.9998 6.66563 19.8722 5.09134 18.1143C3.56854 16.4135 2.64098 14.169 1.94681 11.9639C0.986802 9.73453 2.50063 7.00039 5.09134 8L5.00345 6.2373C5.00349 5.39345 5.34844 4.69606 5.90481 4.22559C6.43926 3.77377 7.11622 3.57333 7.75345 3.57324C8.21858 3.57324 8.70369 3.68267 9.14017 3.91602C9.22228 3.82265 9.30866 3.73285 9.40384 3.65234C9.93823 3.20057 10.6153 3.00013 11.2525 3Z' fill='white' stroke='black' stroke-width='1.25'/%3E%3C/svg%3E") 12 12, grab;
+  touch-action: none;
+}
+
+.wire .w-agreement.is-dragging {
+  transition: none;
+}
+
+.wire .w-agreement :is(.w-l, .w-r, .w-t) {
+  transition: stroke 0.2s ease;
+}
+
+.wire .w-agreement:is(:hover, .is-dragging) :is(.w-l, .w-r, .w-t) {
+  stroke: rgb(243 242 239 / 80%);
+}
+
+/* Once the lines meet, the stamp comes down on it. */
+.wire .w-stamp.is-play {
+  animation: wire-stamp 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+@keyframes wire-stamp {
+  40% {
+    transform: translateY(-10px);
+  }
+}
+
+.wire .w-guide.is-flow {
+  transition: opacity 0.3s ease;
+}
+
+.wire .w-receipt.is-play {
+  animation: wire-print 1.1s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+@keyframes wire-print {
+  from {
+    transform: translateY(var(--rise));
+  }
+}
+
+.wire .w-traveler {
+  fill: var(--vermilion);
+  stroke: #f06a47;
+  opacity: 0;
+}
+
+.wire .w-traveler.is-going {
+  opacity: 1;
+}
+
+/* The Match ties run like the arcs. */
+.wire .w-guide.is-flow {
+  animation: wire-flow-tie 2s linear infinite;
+}
+
+@keyframes wire-flow-tie {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+/* Recover's tokens: vermilion passes along the row. */
+.wire .w-seq {
+  animation: wire-seq 3.6s ease-in-out infinite;
+}
+
+@keyframes wire-seq {
+  0%,
+  12%,
+  45%,
+  100% {
+    fill: #2c2c2a;
+    stroke: rgb(243 242 239 / 46%);
+  }
+
+  20%,
+  37% {
+    fill: var(--vermilion);
+    stroke: #f06a47;
+  }
+}
+
+/* The vermilion coin keeps dropping onto its stack. */
+.wire .w-drop {
+  animation: wire-drop 4.2s infinite;
+}
+
+@keyframes wire-drop {
+  0% {
+    transform: translateY(-22px);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.55, 0, 0.8, 0.4);
+  }
+
+  22% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  88% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wire :is(.w-arc, .w-guide.is-flow, .w-seq, .w-drop) {
+    animation: none;
+  }
+
+  .wire :is(.w-lid, .w-agreement, .w-guide.is-flow) {
+    transition: none;
+  }
+
+  .wire .w-stamp.is-play {
+    animation: none;
+  }
+
+  .wire .w-seq.is-last {
+    fill: var(--vermilion);
+    stroke: #f06a47;
+  }
+}
+
+.sol-floor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/*
+ * The figures: the paperwork itself, drawn in HTML on a skewed plane. The sides stay vertical and
+ * the top and bottom edges rise 16° to the right, like a wall seen from the left. The figures these
+ * replaced (hex tokens, then tokens with chips) are in archive/solutions-iso-*.
+ */
+.sk {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--paper);
+  font: 500 14px / 1.3 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.sk-plane {
+  transform: skewY(-16deg);
+}
+
+.sk :where(ol, p) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sk em {
+  font-style: normal;
+}
+
+/* A tag with pointed ends: hairline-edged for a step on the way, solid vermilion once it's money. */
+.sk-chip {
+  --edge: rgb(243 242 239 / 32%);
+  --fill: var(--tile);
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  justify-self: start;
+  padding: 3px 13px;
+  background: var(--edge);
+  color: var(--paper-72);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+  clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 7px 100%, 0 50%);
+  transition: color 300ms ease;
+}
+
+.sk-chip::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: var(--fill);
+  clip-path: polygon(6.4px 0, calc(100% - 6.4px) 0, 100% 50%, calc(100% - 6.4px) 100%, 6.4px 100%, 0 50%);
+}
+
+.sk-chip.is-paid {
+  --edge: var(--vermilion);
+  --fill: var(--vermilion);
+  color: #fff;
+}
+
+/* Recover: Cypress's machine on its table, on a plain panel a step darker than the others. */
+.sol-art-plain {
+  background: #181817;
+}
+
+.mc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mc-tag {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mc-tag text {
+  fill: #d9d9d9;
+  font: 500 13px / 1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The receipt's orange line is drawn across once the receipt has printed. */
+.mc-stamp {
+  transform-box: fill-box;
+  transform-origin: left;
+  transition: scale 350ms ease;
+}
+
+.mc-stamp.is-off {
+  scale: 0 1;
+}
+
+.mc-stamp.is-instant {
+  transition: none;
+}
+
+.mc-tag text {
+  transition: opacity 300ms ease;
+}
+
+.mc-tag text.is-out {
+  opacity: 0;
+}
+
+/* Match: the deduction and the document behind it, overlapping, the shared line picked out. */
+.sk-docs {
+  position: relative;
+  width: 280px;
+  height: 236px;
+}
+
+.sk-doc {
+  position: absolute;
+  width: 170px;
+  padding-bottom: 10px;
+  border: 1px solid rgb(243 242 239 / 30%);
+  background: #222221;
+  transition: opacity 500ms ease, translate 500ms ease;
+}
+
+.sk-doc header {
+  margin-bottom: 8px;
+  padding: 5px 10px;
+  background: #363634;
+  font-size: 12px;
+}
+
+.sk-doc.is-hot {
+  border-color: var(--vermilion);
+}
+
+.sk-doc.is-hot header {
+  background: var(--vermilion);
+  color: #fff;
+}
+
+.sk-doc p {
+  padding: 1px 10px;
+  color: var(--stone);
+  font-size: 13px;
+}
+
+.sk-doc .is-amount {
+  color: var(--vermilion);
+}
+
+.sk-doc [data-part='key'] {
+  color: var(--paper);
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 300ms ease;
+}
+
+.sk-docs.is-matched [data-part='key'] {
+  text-decoration-color: var(--vermilion);
+}
+
+.sk-doc:first-child {
+  top: 0;
+  left: 0;
+}
+
+.sk-doc + .sk-doc {
+  top: 112px;
+  left: 104px;
+}
+
+.sk-docs .sk-chip {
+  position: absolute;
+  top: 74px;
+  left: 184px;
+}
+
+/* Cash: the question you're asked, the answer tied to it, and the facts around it, faint. */
+.sk-ask {
+  position: relative;
+  width: 270px;
+  height: 236px;
+}
+
+.sk-q {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  padding: 6px 12px;
+  border: 1px dashed rgb(243 242 239 / 50%);
+  background: var(--tile);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.sk-tie {
+  position: absolute;
+  top: 66px;
+  left: 168px;
+  height: 34px;
+  border-left: 1px dashed var(--vermilion);
+  transform-origin: top;
+  transition: scale 400ms ease;
+}
+
+.sk-ask .sk-chip {
+  position: absolute;
+  top: 100px;
+  left: 128px;
+}
+
+.sk-word {
+  position: absolute;
+  color: rgb(243 242 239 / 30%);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Once the panels scroll in, they fade in. */
+[data-reveal-ready] .sk {
+  opacity: 0;
+  transition: opacity 700ms ease 200ms;
+}
+
+[data-revealed] .sk {
+  opacity: 1;
+}
+
+/* The stories (sol-stories.ts) start each figure from the moment before. */
+.sk.is-staged .sk-doc + .sk-doc:not(.is-on) {
+  opacity: 0;
+  translate: 24px 0;
+}
+
+.sk.is-staged :is(.sk-docs, .sk-ask) .sk-chip {
+  transition: opacity 300ms ease, translate 300ms ease;
+}
+
+.sk.is-staged :is(.sk-docs, .sk-ask) .sk-chip:not(.is-on) {
+  opacity: 0;
+  translate: 0 4px;
+}
+
+.sk.is-staged .sk-tie:not(.is-on) {
+  scale: 1 0;
+}
+
+/*
+ * Add Cypress: a photo panel with the title on top and an ERP users table cut off by
+ * the panel's bottom edge. Once it scrolls in, Cypress is added as a user and then keeps
+ * working next to your team (src/adduser-story.ts).
+ */
+.adduser {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(48px, 7vw, 96px) clamp(16px, 8vw, 128px) 0;
+  overflow: hidden;
+  border-radius: 0;
+  /* The hill village over lavender. The chapel, village and abbey photos before it are still in
+     src/assets; the colour shows while it loads. */
+  background:
+    /* An ink wash up top so the paper title reads over the pale sky. */
+    linear-gradient(rgb(20 20 20 / 42%), rgb(20 20 20 / 0%) 55%),
+    var(--panel-strong) url('./assets/adduser-lavender.jpg') 50% 45% / cover no-repeat;
+  text-align: center;
+}
+
+/*
+ * Once the hatched gutters show, the Add Cypress panel and the Industries cards run out to their
+ * lines on both sides.
+ */
+@media (min-width: 1360px) {
+  .adduser,
+  .bento {
+    margin-inline: -24px;
+  }
+}
+
+.adduser-title {
+  margin: 0;
+  color: var(--paper);
+  font: 600 clamp(30px, 3vw, 44px) / 1.12 var(--font-display);
+  font-variation-settings: 'opsz' 20;
+  letter-spacing: -0.02em;
+}
+
+.adduser-card {
+  width: min(100%, 960px);
+  margin-top: clamp(40px, 5vw, 64px);
+  border: 1px solid var(--rule);
+  border-bottom: 0;
+  border-radius: 0;
+  background: var(--surface);
+  text-align: left;
+}
+
+.adduser-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.adduser-app {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.adduser-app b {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.adduser-app small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.adduser-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px 0 12px;
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.adduser-button svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.adduser-table {
+  padding: 8px 24px 0;
+  /* The list runs on past the panel's edge. */
+  mask-image: linear-gradient(#000 65%, transparent);
+}
+
+.adduser-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1.3fr 1.5fr 0.6fr;
+  align-items: center;
+  gap: 24px;
+  min-height: 64px;
+  padding: 0 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+}
+
+.adduser-labels {
+  min-height: 44px;
+  border-top: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Your team's rows sit back so the Cypress row reads first. */
+.adduser-row.is-team {
+  color: var(--muted);
+}
+
+.adduser-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.adduser-user b,
+.adduser-activity > span {
+  display: block;
+  font-weight: 500;
+}
+
+.adduser-user small,
+.adduser-activity small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.adduser-face {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 0;
+  background: rgb(20 20 20 / 6%);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.adduser-access > span + span::before {
+  content: ', ';
+}
+
+.adduser-new {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.adduser-new > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.adduser-new .adduser-row {
+  background: rgb(226 70 31 / 6%);
+  box-shadow: inset 2px 0 var(--vermilion);
+}
+
+.adduser-status {
+  padding: 4px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.adduser-new .adduser-status {
+  border-color: rgb(226 70 31 / 45%);
+  color: var(--vermilion);
+  transition: color 300ms, border-color 300ms;
+}
+
+.adduser.is-staged .adduser-new .adduser-status:not(.is-on) {
+  border-color: var(--rule);
+  color: var(--muted);
+}
+
+/*
+ * The story (src/adduser-story.ts). is-staged empties the Cypress row before it plays; each part
+ * comes back with is-on. Without JS nothing is staged and the finished row shows.
+ */
+.adduser.is-staged .adduser-new {
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.adduser.is-staged .adduser-new.is-on {
+  grid-template-rows: 1fr;
+}
+
+.adduser.is-staged .agent-mark {
+  transition: background-color 300ms;
+}
+
+.adduser.is-staged .agent-mark svg {
+  transition: opacity 300ms;
+}
+
+.adduser.is-staged .agent-mark:not(.is-on) {
+  background: rgb(20 20 20 / 6%);
+}
+
+.adduser.is-staged .agent-mark:not(.is-on) svg {
+  opacity: 0;
+}
+
+.adduser.is-staged :is([data-part='role'], .adduser-access > span, .adduser-new .adduser-activity) {
+  transition: opacity 300ms;
+}
+
+.adduser.is-staged :is([data-part='role'], .adduser-access > span, .adduser-new .adduser-activity):not(.is-on) {
+  opacity: 0;
+}
+
+/* A caret while the name is typed. */
+.adduser-user b.is-typing::after {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 1em;
+  margin-left: 1px;
+  background: currentColor;
+  vertical-align: -0.15em;
+  animation: adduser-caret 900ms steps(1) infinite;
+}
+
+@keyframes adduser-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.adduser-button.is-pressed {
+  animation: adduser-press 360ms ease;
+}
+
+@keyframes adduser-press {
+  50% {
+    background: #3a3a3a;
+    scale: 0.94;
+  }
+}
+
+/* The Cypress mark on ink, used for the agent in the table and the threads below. */
+.agent-mark {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.agent-mark svg {
+  width: 16px;
+  height: 16px;
+}
+
+/*
+ * Learns: the statement on the left, two short threads on the right. One case is
+ * approved, one corrected, and each ends with what the agent keeps for next time.
+ */
+.learn {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 48px;
+  align-items: start;
+}
+
+/* The heading and lede sit a little in from the window's left edge. */
+.learn > :first-child {
+  padding-left: clamp(16px, 2.2vw, 32px);
+}
+
+.learn-title {
+  max-width: 16ch;
+  margin: 0;
+  font: 600 clamp(30px, 3vw, 44px) / 1.12 var(--font-display);
+  font-variation-settings: 'opsz' 20;
+  letter-spacing: -0.02em;
+}
+
+.learn-lede {
+  max-width: 36ch;
+  margin: 16px 0 0;
+  color: var(--faint);
+  font: 400 17px / 1.5 var(--font-sans);
+}
+
+.learn-threads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/*
+ * Each thread is a dark Cypress screen rising from a photo and cut off at its bottom edge, like the
+ * steps in How it works, laid out the way the step screens are: plain rows split by hairlines, no boxes.
+ */
+.learn-thread {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 560px;
+  padding: 160px 28px 0;
+  overflow: hidden;
+  border-radius: 0;
+  background: var(--panel-strong);
+}
+
+.learn-thread + .learn-thread {
+  --lag: 500ms;
+}
+
+.learn-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A dark screen, in the tile colours of the title bar above. The light one is in archive/learns-photo-cards-v2-light.css. */
+.learn-card {
+  --muted: rgb(243 242 239 / 60%);
+  --rule: var(--tile-line);
+  position: relative;
+  flex: 1;
+  border: 1px solid var(--tile-line);
+  border-bottom: 0;
+  border-radius: 0;
+  background: var(--tile);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 35%);
+  color: var(--paper);
+  font-size: 14px;
+}
+
+/* The verdict sits at the right of the head: Corrected in vermilion, Approved in ink. */
+.learn-card .hw-head {
+  align-items: center;
+}
+
+/* The verdict sits beside the case number; minimise and close on the right, like the other windows. */
+.hw-win {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  color: rgb(243 242 239 / 45%);
+}
+
+.hw-win svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.hw-tag.is-ok {
+  border-color: rgb(243 242 239 / 28%);
+  color: var(--paper);
+}
+
+/* On the dark screen the agent mark is paper, like elsewhere on the ink. */
+.learn-card .agent-mark {
+  background: var(--paper);
+  color: var(--ink);
+  stroke: none;
+}
+
+.learn-body {
+  margin: 0;
+  padding: 0 18px;
+  list-style: none;
+}
+
+.learn-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+}
+
+.learn-body > li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.section .learn-msg p {
+  margin: 4px 0 0;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+
+.msg-avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 0;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.msg-avatar-user {
+  background: var(--tile-line);
+  color: var(--paper);
+}
+
+.msg-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 8px 12px 8px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--tile-raised);
+}
+
+.msg-file svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+.msg-file b {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.msg-file small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* The last row: what the agent keeps for next time. */
+.learn-memory {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.learn-memory small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.learn-memory svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+/* The thread plays out one row at a time once it scrolls in. */
+[data-reveal-ready] .learn-body > * {
+  opacity: 0;
+  translate: 0 8px;
+  transition:
+    opacity 450ms ease calc(var(--in, 200ms) + var(--lag, 0ms)),
+    translate 450ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--in, 200ms) + var(--lag, 0ms));
+}
+
+[data-revealed] .learn-body > * {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.learn-body > :nth-child(2) { --in: 900ms; }
+.learn-body > :nth-child(3) { --in: 1500ms; }
+.learn-body > :nth-child(4) { --in: 2100ms; }
+
+[data-revealed] .learn-memory svg {
+  stroke: var(--vermilion);
+  transition: stroke 300ms ease calc(2500ms + var(--lag, 0ms));
+}
+
+/*
+ * With JS the threads play on a loop instead (src/learn-story.ts): a row shows its avatar and
+ * typing dots (is-typing), then its text (is-in). The verdict tag is stamped on once you reply,
+ * and the memory row's icon turns vermilion as the lesson is written in.
+ */
+.learn-threads.is-staged .learn-body > li {
+  position: relative;
+  opacity: 0;
+  translate: 0 6px;
+  transition:
+    opacity 350ms ease,
+    translate 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.learn-threads.is-staged .learn-body > li:is(.is-typing, .is-in) {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.learn-threads.is-staged .learn-msg > :not(.msg-avatar, .msg-typing) {
+  transition:
+    opacity 350ms ease,
+    translate 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.learn-threads.is-staged .learn-msg.is-typing > :not(.msg-avatar, .msg-typing) {
+  opacity: 0;
+  translate: 0 4px;
+}
+
+/* The document the agent pulled comes in just after its message. */
+.learn-threads.is-staged .msg-file {
+  opacity: 0;
+  translate: 0 4px;
+  transition:
+    opacity 350ms ease 450ms,
+    translate 450ms cubic-bezier(0.2, 0.8, 0.2, 1) 450ms;
+}
+
+.learn-threads.is-staged .learn-msg.is-in .msg-file {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.msg-typing {
+  position: absolute;
+  top: 26px;
+  left: 40px;
+  display: none;
+  gap: 4px;
+}
+
+.learn-msg.is-typing .msg-typing {
+  display: flex;
+}
+
+.msg-typing i {
+  width: 5px;
+  height: 5px;
+  border-radius: 0;
+  background: var(--muted);
+  animation: msg-typing 1s ease-in-out infinite;
+}
+
+.msg-typing i:nth-child(2) { animation-delay: 160ms; }
+.msg-typing i:nth-child(3) { animation-delay: 320ms; }
+
+@keyframes msg-typing {
+  0%, 60%, 100% { opacity: 0.3; translate: 0 0; }
+  30% { opacity: 1; translate: 0 -3px; }
+}
+
+/* The verdict is stamped on: it lands a little big and settles. */
+.learn-threads.is-staged .hw-tag {
+  opacity: 0;
+  scale: 1.25;
+  transition:
+    opacity 200ms ease,
+    scale 300ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.learn-threads.is-staged .hw-tag.is-in {
+  opacity: 1;
+  scale: 1;
+}
+
+.learn-threads.is-staged .learn-memory svg {
+  stroke: currentColor;
+  transition: stroke 300ms ease;
+}
+
+.learn-threads.is-staged .learn-memory.is-saved svg {
+  stroke: var(--vermilion);
+}
+
+/* Who it's for */
+/* Title on the left, the one-line promise bottom-aligned on the right. */
+.audiences-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px 64px;
+}
+
+.section .audiences-head p {
+  max-width: 36ch;
+  margin: 0;
+  font-size: 16px;
+}
+
+/*
+ * Bento: a compact grid in the isometric style of the hex figures. Row one is the honeycomb of
+ * deductions (two columns, drawn by src/bento-hive.ts) and the Ask thread; row two is one hex
+ * figure per step. Each card is a light panel with a hairline, the copy tucked under the art.
+ */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 48px;
+}
+
+.bento-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--surface);
+}
+
+.bento-wide {
+  grid-column: span 2;
+}
+
+.bento-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 232px;
+  padding: 20px;
+}
+
+.bento-copy {
+  padding: 0 20px 20px;
+}
+
+.bento-copy h3 {
+  margin: 0;
+  font: 500 15px / 1.4 var(--font-sans);
+  letter-spacing: 0;
+}
+
+.section .bento-copy p {
+  max-width: 46ch;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/*
+ * The isometric cards: each drawn on a faint hex floor (defined once in .bento-defs), with hex-ended
+ * tags, a hex block and a hex check. The art bleeds to the card's edges and fades out there.
+ */
+.bento-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.bento-art-iso {
+  padding: 0;
+}
+
+.b-iso {
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke-linejoin: round;
+}
+
+/* The type is laid flat on the floor, which squeezes and slants it, so it runs a size up and a
+   weight heavier than it would standing up. */
+.b-iso text {
+  font: 600 12px ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  letter-spacing: 0;
+}
+
+.iso-text {
+  fill: var(--ink);
+}
+
+.iso-text-hot {
+  fill: var(--vermilion);
+}
+
+.b-iso .iso-text-on {
+  fill: #fff;
+}
+
+.b-iso .iso-label {
+  fill: rgb(20 20 20 / 62%);
+  font-weight: 500;
+}
+
+.iso-plane {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 3 2;
+}
+
+.iso-chip {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.iso-chip-stone {
+  fill: #e6e3dc;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.iso-chip-hot {
+  fill: var(--vermilion);
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.iso-link {
+  fill: none;
+  stroke: var(--vermilion);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 4;
+}
+
+.iso-march {
+  animation: iso-march 0.9s linear infinite;
+}
+
+@keyframes iso-march {
+  to {
+    stroke-dashoffset: -7;
+  }
+}
+
+/* Fig. 02: the two papers, the line that matches them, and the check. */
+.iso-sheet {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.iso-sheet-head {
+  fill: var(--vermilion);
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.iso-sheet-band {
+  fill: #e6e3dc;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.iso-match {
+  fill: none;
+  stroke: var(--vermilion);
+  stroke-width: 1.4;
+  stroke-dasharray: 1 1;
+  animation: iso-match 4.8s ease-in-out infinite;
+}
+
+@keyframes iso-match {
+  0%,
+  12% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+
+  40%,
+  86% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.iso-badge {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: iso-badge 4.8s ease-in-out infinite;
+}
+
+@keyframes iso-badge {
+  0%,
+  38% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.6);
+  }
+
+  48%,
+  86% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+.iso-badge-hex {
+  fill: var(--vermilion);
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.iso-badge-check {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Fig. 03: the disputes drift past on the floor, six rows (264 units) a loop. */
+.iso-drift {
+  animation: iso-drift 24s linear infinite;
+}
+
+@keyframes iso-drift {
+  to {
+    transform: translateY(-264px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iso-march,
+  .iso-match,
+  .iso-badge,
+  .iso-drift {
+    animation: none;
+  }
+}
+
+/*
+ * The cards' stories (src/bento-stories.ts) take over from the looping animations above once a
+ * card is staged: they draw the match, land the badge and run the disputes themselves.
+ */
+.b-iso.is-staged :is(.iso-match, .iso-badge, .iso-drift) {
+  animation: none;
+}
+
+.b-iso .iso-label {
+  transition: fill 0.2s;
+}
+
+/* Ask: the record being searched, and the ones that back the answer. */
+.b-iso .iso-label:is(.is-hit, .is-scan) {
+  fill: var(--ink);
+}
+
+/* Fig. 02: the line in each sheet that matches. */
+.b-iso .iso-text.is-mark {
+  fill: var(--vermilion);
+  transition: fill 0.25s;
+}
+
+/* A batch or an answer on its way. */
+.b-dot {
+  fill: var(--vermilion);
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+/* Fig. 01: the day's count under the block. */
+.b-iso .b-count {
+  fill: var(--ink);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.b-iso .b-count-sub.is-done {
+  fill: var(--vermilion);
+}
+
+/* The chart: a month not in yet, its footprint on the floor. */
+.hex-slot {
+  fill: none;
+  stroke: rgb(20 20 20 / 25%);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+}
+/*
+ * The wide card's chart (src/bento-chart.ts): a strip of hex columns nested like a honeycomb, one
+ * per month, in the colours of the Fig. 01 block. The latest month has the vermilion top. The
+ * hive-* faces below are shared with Fig. 01; the old slab is in archive/bento-chart-slab.*.
+ */
+/* The chart's floor runs on under the copy to the card's bottom edge; the copy stays on top. */
+.bento-chart {
+  overflow: visible;
+}
+
+.bento-wide .bento-copy {
+  position: relative;
+}
+
+.hex-shade {
+  fill: rgb(20 20 20 / 7%);
+  stroke: none;
+}
+
+.b-iso .hex-month {
+  font-size: 11px;
+}
+
+/* Each month's figure, standing above its column. */
+.b-iso .hex-value {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.b-iso .chart-figure {
+  fill: var(--ink);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hex-guide {
+  fill: none;
+  stroke: rgb(20 20 20 / 30%);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+/* The block in Fig. 01: white or vermilion top, stone walls with layer lines. */
+.hive-top {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.hive-top.is-flag {
+  fill: var(--vermilion);
+}
+
+.hive-flag-lines {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.2;
+}
+
+.hive-wall {
+  fill: #e6e3dc;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.hive-line {
+  fill: none;
+  stroke: rgb(20 20 20 / 32%);
+  stroke-width: 0.8;
+}
+
+@media (max-width: 960px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bento-wide {
+    grid-column: auto;
+  }
+
+  .bento-art {
+    height: 212px;
+  }
+
+
+}
+
+/* Calculate earnings */
+.calc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 64px;
+  align-items: center;
+}
+
+.calc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: 48px;
+}
+
+.calc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.calc-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  color: var(--stone);
+  font-size: 15px;
+}
+
+.calc-label output {
+  color: var(--paper);
+  font: 500 18px / 1.2 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Sliders: a thin square-ended track that fills vermilion up to a flat paper handle.
+ * sections.ts sets --fill (0 to 1) as the value changes.
+ */
+.calc-field input {
+  --fill: 0.5;
+  /*
+   * The thumb is a paper hexagon with a 3px ink rim, drawn as an SVG so the rim follows the shape;
+   * it was a 12 x 24px rounded bar before. The face turns vermilion on keyboard focus.
+   */
+  --thumb: 26px;
+  --hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 30'%3E%3Cpath fill='%23141414' d='M13 0L26 7.5V22.5L13 30L0 22.5V7.5Z'/%3E%3Cpath fill='%23f3f2ef' d='M13 3.46L23 9.23V20.77L13 26.54L3 20.77V9.23Z'/%3E%3C/svg%3E");
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+
+.calc-field input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 0;
+  background: linear-gradient(
+    to right,
+    var(--vermilion) calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--fill)),
+    var(--wire) 0
+  );
+}
+
+.calc-field input::-moz-range-track {
+  height: 4px;
+  border-radius: 0;
+  background: var(--wire);
+}
+
+.calc-field input::-moz-range-progress {
+  height: 4px;
+  border-radius: 0;
+  background: var(--vermilion);
+}
+
+.calc-field input::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: 30px;
+  margin-top: -13px;
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: var(--hex) center / 100% 100% no-repeat;
+  appearance: none;
+  transition: scale 120ms ease;
+}
+
+.calc-field input::-moz-range-thumb {
+  width: var(--thumb);
+  height: 30px;
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: var(--hex) center / 100% 100% no-repeat;
+  transition: scale 120ms ease;
+}
+
+.calc-field input:active::-webkit-slider-thumb {
+  scale: 1.15;
+}
+
+.calc-field input:active::-moz-range-thumb {
+  scale: 1.15;
+}
+
+.calc-field input:focus-visible {
+  outline: none;
+}
+
+.calc-field input:focus-visible {
+  --hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 30'%3E%3Cpath fill='%23141414' d='M13 0L26 7.5V22.5L13 30L0 22.5V7.5Z'/%3E%3Cpath fill='%23e2461f' d='M13 3.46L23 9.23V20.77L13 26.54L3 20.77V9.23Z'/%3E%3C/svg%3E");
+}
+
+.calc-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 40px;
+  border-radius: 0;
+  background: var(--tile);
+}
+
+.section .calc-result-label {
+  margin: 0;
+  color: var(--stone);
+  font-size: 15px;
+}
+
+.calc-result-value {
+  margin: 12px 0 0;
+  color: var(--vermilion);
+  font: 600 clamp(56px, 7vw, 104px) / 1 var(--font-display);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The working behind the number, as two ruled lines. */
+.calc-breakdown {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  margin: 32px 0;
+  border-bottom: 1px solid var(--tile-line);
+}
+
+.calc-breakdown div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--tile-line);
+}
+
+.calc-breakdown dt {
+  color: var(--stone);
+  font-size: 15px;
+}
+
+.calc-breakdown dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-result .grid-button {
+  align-self: stretch;
+}
+
+.section .calc-note {
+  margin-top: 16px;
+  color: var(--stone);
+  font-size: 13px;
+}
+
+/*
+ * The calculator on vermilion. The sliders fill in ink and the result sits on an ink card, its
+ * button in paper. Swap section-vermilion back to section-ink in dark-grid.html for the ink version.
+ */
+.section-vermilion {
+  --muted: rgb(243 242 239 / 88%);
+  --rule: rgb(243 242 239 / 28%);
+  background: var(--vermilion);
+  color: var(--paper);
+}
+
+.section-vermilion.side-hatch {
+  --hatch-line: rgb(243 242 239 / 18%);
+}
+
+.section-vermilion .calc-label {
+  color: var(--muted);
+}
+
+.section-vermilion .calc-field input::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    var(--ink) calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--fill)),
+    rgb(243 242 239 / 38%) 0
+  );
+}
+
+.section-vermilion .calc-field input::-moz-range-track {
+  background: rgb(243 242 239 / 38%);
+}
+
+.section-vermilion .calc-field input::-moz-range-progress {
+  background: var(--ink);
+}
+
+.section-vermilion .calc-result {
+  background: var(--ink);
+}
+
+.section-vermilion .calc-result .grid-button {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Footer */
+.footer {
+  --muted: rgb(243 242 239 / 62%);
+  --rule: rgb(243 242 239 / 12%);
+  position: relative;
+  padding: 80px max(16px, (100% - 1300px) / 2) 0;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  color-scheme: dark;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: 48px 64px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.footer-about {
+  max-width: 46ch;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.footer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  color: var(--muted);
+  font: 500 12px / 1 var(--font-sans);
+}
+
+.footer-status-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--vermilion);
+  animation: status-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.footer-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.footer-button-ink {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.footer-button-line {
+  border: 1px solid rgb(243 242 239 / 24%);
+}
+
+/* Solutions gets a wider column for its longer links. */
+.footer-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+
+.footer-columns h2 {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font: 500 12px / 1.2 var(--font-sans);
+}
+
+.footer ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-columns ul {
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-columns a {
+  position: relative;
+  display: inline-block;
+  font-size: 14px;
+  line-height: 1.4;
+  transition:
+    color 160ms ease,
+    translate 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/*
+ * A short vermilion tick slides in before a hovered link. The link moves over with translate,
+ * which leaves the layout alone, so a long name never re-wraps on hover.
+ */
+.footer-columns a::before {
+  content: '';
+  position: absolute;
+  top: 0.7em;
+  right: calc(100% + 8px);
+  width: 0;
+  height: 1px;
+  background: var(--vermilion);
+  transition: width 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 32px;
+  padding-top: 24px;
+  color: var(--muted);
+  font: 500 12px / 1.4 var(--font-sans);
+}
+
+/* Copyright and company on the left, legal links on the right. */
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.footer-bottom p {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+.footer-legal {
+  gap: 24px;
+}
+
+.footer-bottom a {
+  transition: color 160ms ease;
+}
+
+/* The storefront street along the footer's bottom edge, edge to edge and kept in proportion. */
+.footer-street {
+  margin-top: clamp(96px, 12vw, 200px);
+  width: 100vw;
+  margin-inline: calc(50% - 50vw) 0;
+  aspect-ratio: 1440 / 339;
+  background: url('./assets/hero-storefronts.svg') center bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .sol-links a:hover {
+    background: var(--tile-line);
+    color: var(--paper);
+  }
+
+  .sol-links a:hover span {
+    translate: 3px 0;
+  }
+
+  .footer-columns a:hover,
+  .footer-bottom a:hover {
+    color: var(--vermilion);
+  }
+
+  .footer-columns a:hover {
+    translate: 20px 0;
+  }
+
+  .footer-columns a:hover::before {
+    width: 12px;
+  }
+
+  .footer-button-ink:hover {
+    background: #dcdad5;
+  }
+
+  .footer-button-line:hover {
+    border-color: var(--paper);
+  }
+}
+
+/* Scroll reveals, only once the script is ready to run them. */
+:root[data-reveal-ready] [data-reveal] {
+  opacity: 0;
+  translate: 0 16px;
+  transition:
+    opacity 600ms ease-out,
+    translate 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root[data-reveal-ready] [data-reveal][data-revealed] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.steps [data-reveal]:nth-child(2) {
+  transition-delay: 100ms;
+}
+
+.steps [data-reveal]:nth-child(3) {
+  transition-delay: 200ms;
+}
+
+@media (max-width: 960px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* One step per row: a wider card, the figure centred in it. */
+  .step-media {
+    aspect-ratio: auto;
+    height: min(480px, 120vw);
+  }
+
+  .calc,
+  .footer-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sol-grid,
+  .learn {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .learn > :first-child {
+    padding-left: 0;
+  }
+
+  .learn-title {
+    max-width: 24ch;
+  }
+
+  .sol-grid {
+    gap: 40px;
+  }
+
+  .sol-art {
+    height: 340px;
+  }
+
+  .footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+
+  .learn-threads {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .learn-thread {
+    min-height: 0;
+    padding: 120px 16px 0;
+  }
+
+  /* On a phone the tag drops under the case if the head runs out of room. */
+  .learn-card .hw-head {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  /* Access and status step aside: the user and what they last did tell the story. */
+  .adduser-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+
+  .adduser-row > :is(:nth-child(2), :nth-child(4)) {
+    display: none;
+  }
+
+  .adduser-table,
+  .adduser-head {
+    padding-inline: 14px;
+  }
+
+  .adduser-app small {
+    display: none;
+  }
+
+  .calc-result {
+    padding: 24px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-reveal-ready] [data-reveal] {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+
+  .sk,
+  .sk * {
+    transition: none;
+  }
+
+  [data-reveal-ready] .learn-body > *,
+  [data-revealed] .learn-memory svg {
+    transition: none;
+  }
+
+  .footer-status-dot {
+    animation: none;
+  }
+
+
+  .footer-columns a,
+  .footer-columns a::before {
+    transition: none;
+  }
+}
+
+/*
+ * Use cases (#use-cases): numbered tabs on the left, the open tab's Cypress screen rising from a
+ * photo on the right. The thin vermilion line under the open tab fills as its timer; when it is
+ * full, src/use-cases.ts opens the next tab.
+ */
+.uc {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 40px 64px;
+  align-items: start;
+  margin-top: 64px;
+}
+
+.uc-tabs {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+}
+
+.uc-item {
+  position: relative;
+  border-bottom: 1px solid var(--rule);
+}
+
+.uc-tab {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  width: 100%;
+  padding: 26px 0;
+  border: 0;
+  background: none;
+  color: var(--faint);
+  font: 500 20px / 1.3 var(--font-sans);
+  letter-spacing: -0.3px;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.uc-tab:hover,
+.uc-item.is-active .uc-tab {
+  color: var(--ink);
+}
+
+.uc-tab:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+.uc-num {
+  width: 28px;
+  flex: none;
+  color: var(--faint);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.uc-item.is-active .uc-num {
+  color: var(--vermilion);
+}
+
+/* The open tab's one line, in under its title. */
+.section .uc-item p {
+  max-width: 40ch;
+  max-height: 0;
+  margin: 0;
+  padding-left: 44px;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.4s ease, padding 0.4s ease, opacity 0.3s;
+}
+
+.section .uc-item.is-active p {
+  max-height: 5em;
+  padding-bottom: 26px;
+  opacity: 1;
+}
+
+.uc-bar {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--vermilion);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.uc-item.is-active .uc-bar {
+  animation: uc-run 7s linear forwards;
+}
+
+/* Held while the section is out of view or the pointer rests on it. */
+.uc:is(.is-paused, .is-held) .uc-bar {
+  animation-play-state: paused;
+}
+
+@keyframes uc-run {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.uc-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+/* The panes cross-fade; a closed one stays laid out (over [hidden]) so it can fade out. */
+.uc-pane,
+.uc-pane[hidden] {
+  display: block;
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.5s, visibility 0s 0.5s;
+}
+
+.uc-pane.is-active {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.5s;
+}
+
+/* The screen sits whole in the middle of the photo, not cut off at its bottom edge. */
+.uc .lx {
+  top: 50%;
+  right: 12%;
+  bottom: auto;
+  left: 12%;
+  height: auto;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgb(20 20 20 / 10%);
+  transform: translateY(-50%);
+}
+
+/* A row: retailer, the kind in grey, the amount, then its state in a fixed column. */
+.uc .lx-what {
+  color: var(--muted);
+}
+
+.uc .lx-amt {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.uc .lx-state {
+  min-width: 96px;
+  margin-left: 14px;
+}
+
+@media (max-width: 900px) {
+  .uc {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 40px;
+  }
+
+  .uc-media {
+    aspect-ratio: 4 / 5;
+  }
+
+  .uc .lx {
+    right: 16px;
+    left: 16px;
+  }
+
+  .uc .lx-what {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uc-item.is-active .uc-bar {
+    animation: none;
+    transform: none;
+  }
+
+  .uc-pane,
+  .uc-pane.is-active,
+  .section .uc-item p {
+    transition: none;
+  }
+}
+
+/*
+ * The wireframe kit in its light dress, for the Industries cards (scripts/gen-industries-wire.mjs):
+ * white tops, warm grey sides, ink hairlines, the same dotted hexagon floor, vermilion for the money.
+ */
+.bento-art-wire {
+  padding: 0;
+}
+
+.wire .w-screen {
+  fill: #141414;
+  stroke: rgb(243 242 239 / 30%);
+}
+
+.wire.is-paper .w-screen {
+  fill: #fff;
+  stroke: rgb(20 20 20 / 45%);
+}
+
+/* Cash back: the route the coins run, the coins, and the wallet they land in. */
+.wire .w-guide.is-route {
+  stroke-dasharray: 1 4;
+  stroke-width: 1.5;
+}
+
+.wire .w-coin {
+  fill: var(--vermilion);
+  stroke: #fff;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.wire .w-panel {
+  fill: var(--vermilion);
+  stroke: var(--vermilion);
+  stroke-dasharray: 4 3;
+}
+
+.wire .w-icon {
+  fill: none;
+  stroke: var(--vermilion);
+  stroke-width: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wire .w-coin {
+    display: none;
+  }
+}
+
+/* Doors, windows and a lens: panes set into a face. */
+.wire .w-pane {
+  fill: #141414;
+  stroke: #8a8987;
+}
+
+.wire.is-paper .w-pane {
+  fill: #fff;
+  stroke: #7a7975;
+}
+
+.wire.is-paper :is(.w-l, .w-r, .w-t, .w-hot, .w-door, .w-dial) {
+  stroke: #7a7975;
+}
+
+.wire.is-paper .w-l {
+  fill: #e9e7e2;
+}
+
+.wire.is-paper .w-r {
+  fill: #dfddd7;
+}
+
+.wire.is-paper :is(.w-t, .w-door) {
+  fill: #fff;
+}
+
+.wire.is-paper .w-dial {
+  fill: #e9e7e2;
+}
+
+.wire.is-paper .w-hot {
+  fill: var(--vermilion);
+  stroke: #a93418;
+}
+
+.wire.is-paper .w-mark {
+  stroke: #c9c8c4;
+}
+
+.wire.is-paper .w-hotmark {
+  stroke: rgb(255 255 255 / 70%);
+}
+
+.wire.is-paper .w-text {
+  stroke: #a9a8a4;
+}
+
+.wire.is-paper .w-grid.is-hex {
+  stroke: rgb(20 20 20 / 16%);
+}
+
+.wire.is-paper .w-dash {
+  stroke: rgb(20 20 20 / 40%);
+}
+
+.wire.is-paper .w-handle {
+  fill: var(--surface);
+  stroke: rgb(20 20 20 / 50%);
+}
+
+.wire.is-paper :is(.w-guide, .w-arc) {
+  stroke: rgb(20 20 20 / 45%);
+}
+
+.wire.is-paper .w-end {
+  fill: #7a7975;
+}

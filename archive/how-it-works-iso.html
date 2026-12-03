@@ -1,0 +1,73 @@
+    <section class="section section-paper" id="how-it-works" aria-labelledby="how-title">
+      <div class="section-head" data-reveal>
+        <h2 class="section-title section-title-wide" id="how-title">Connect. Recover. Grow.</h2>
+      </div>
+      <!--
+        One isometric figure per step, in the style of the Industries cards: hex columns on the faint
+        hex floor. Drawn by scripts/gen-steps-figures.mjs; the photo version is in archive/how-it-works-photos.*.
+      -->
+      <svg class="bento-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="step-floor" width="42" height="24.25" patternUnits="userSpaceOnUse" patternTransform="matrix(0.894 -0.447 0.894 0.447 0 0)">
+            <path d="M0 12.12L7 0H21L28 12.12L21 24.25H7ZM28 12.12H42" fill="none" stroke="#141414" stroke-opacity="0.13" stroke-dasharray="2 2" />
+          </pattern>
+          <radialGradient id="step-fade-g" cx="0.5" cy="0.5" r="0.6">
+            <stop offset="0.4" stop-color="#fff" />
+            <stop offset="1" stop-color="#fff" stop-opacity="0" />
+          </radialGradient>
+          <mask id="step-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="480">
+            <rect width="400" height="480" fill="url(#step-fade-g)" />
+          </mask>
+        </defs>
+      </svg>
+      <ol class="steps">
+        <li class="step" data-reveal>
+          <div class="step-media" aria-hidden="true">
+            <svg class="b-iso st-iso" viewBox="0 0 400 480" preserveAspectRatio="xMidYMid meet">
+              <rect width="400" height="480" fill="url(#step-floor)" mask="url(#step-fade)" />
+              <path class="st-wire" d="M200 112L200 262M62 262L200 262M338 262L200 262" />
+              <path class="st-wire st-wire-off" d="M200 394L200 262" />
+              <g><path class="hive-wall" d="M160 94L180 114V132L160 112ZM180 114L220 114V132L180 132ZM220 114L240 94V112L220 132Z" /><path class="hex-shade" d="M220 114L240 94V112L220 132Z" /><path class="hive-line" d="M160 104L180 124H220L240 104" /><polygon class="hive-top" points="160,94 180,74 220,74 240,94 220,114 180,114" /><g class="st-icon" transform="translate(200 94) matrix(0.894 -0.447 0.894 0.447 0 0) scale(1.5) translate(-12 -12)"><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" /></g></g><text class="iso-text" x="200" y="62" text-anchor="middle">ERP</text>
+              <g><path class="hive-wall" d="M146 192L173 219V289L146 262ZM173 219L227 219V289L173 289ZM227 219L254 192V262L227 289Z" /><path class="hex-shade" d="M227 219L254 192V262L227 289Z" /><path class="hive-line" d="M146 202L173 229H227L254 202M146 212L173 239H227L254 212M146 222L173 249H227L254 222M146 232L173 259H227L254 232M146 242L173 269H227L254 242M146 252L173 279H227L254 252" /><polygon class="hive-top" points="146,192 173,165 227,165 254,192 227,219 173,219" /><g class="st-icon" transform="translate(200 192) matrix(0.894 -0.447 0.894 0.447 0 0) scale(1.5) translate(-12 -12)"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" /></g></g>
+              <g><path class="hive-wall" d="M22 244L42 264V282L22 262ZM42 264L82 264V282L42 282ZM82 264L102 244V262L82 282Z" /><path class="hex-shade" d="M82 264L102 244V262L82 282Z" /><path class="hive-line" d="M22 254L42 274H82L102 254" /><polygon class="hive-top" points="22,244 42,224 82,224 102,244 82,264 42,264" /><g class="st-icon" transform="translate(62 244) matrix(0.894 -0.447 0.894 0.447 0 0) scale(1.5) translate(-12 -12)"><path d="M3 10l2-5h14l2 5zM5 10v10h14V10M10 20v-5h4v5" /></g></g><text class="iso-text" x="62" y="304" text-anchor="middle">Portals</text><g><path class="hive-wall" d="M298 244L318 264V282L298 262ZM318 264L358 264V282L318 282ZM358 264L378 244V262L358 282Z" /><path class="hex-shade" d="M358 264L378 244V262L358 282Z" /><path class="hive-line" d="M298 254L318 274H358L378 254" /><polygon class="hive-top" points="298,244 318,224 358,224 378,244 358,264 318,264" /><g class="st-icon" transform="translate(338 244) matrix(0.894 -0.447 0.894 0.447 0 0) scale(1.5) translate(-12 -12)"><path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5" /></g></g><text class="iso-text" x="338" y="304" text-anchor="middle">EDI</text><g class="st-pending"><path class="hive-wall" d="M160 376L180 396V414L160 394ZM180 396L220 396V414L180 414ZM220 396L240 376V394L220 414Z" /><path class="hex-shade" d="M220 396L240 376V394L220 414Z" /><path class="hive-line" d="M160 386L180 406H220L240 386" /><polygon class="hive-top" points="160,376 180,356 220,356 240,376 220,396 180,396" /><g class="st-icon" transform="translate(200 376) matrix(0.894 -0.447 0.894 0.447 0 0) scale(1.5) translate(-12 -12)"><path d="M3 13l3-8h12l3 8v6H3zM3 13h5l1.5 3h5l1.5-3h5" /></g></g><text class="iso-label" x="200" y="436" text-anchor="middle">Inbox</text><text class="iso-label" x="200" y="452" text-anchor="middle">Connecting…</text>
+            </svg>
+          </div>
+          <h3>Connect</h3>
+          <p>Link your ERP, EDI, retailer portals and inbox. <span class="step-muted">Cypress reads what it needs and keeps your data yours.</span></p>
+        </li>
+        <li class="step" data-reveal>
+          <div class="step-media" aria-hidden="true">
+            <svg class="b-iso st-iso" viewBox="0 0 400 480" preserveAspectRatio="xMidYMid meet">
+              <rect width="400" height="480" fill="url(#step-floor)" mask="url(#step-fade)" />
+              <path class="st-wire" d="M120 300L212 254L304 208" />
+              <g><path class="hive-wall" d="M263 108L283.5 128.5V228.5L263 208ZM283.5 128.5L324.5 128.5V228.5L283.5 228.5ZM324.5 128.5L345 108V208L324.5 228.5Z" /><path class="hex-shade" d="M324.5 128.5L345 108V208L324.5 228.5Z" /><path class="hive-line" d="M263 118L283.5 138.5H324.5L345 118M263 128L283.5 148.5H324.5L345 128M263 138L283.5 158.5H324.5L345 138M263 148L283.5 168.5H324.5L345 148M263 158L283.5 178.5H324.5L345 158M263 168L283.5 188.5H324.5L345 168M263 178L283.5 198.5H324.5L345 178M263 188L283.5 208.5H324.5L345 188M263 198L283.5 218.5H324.5L345 198" /><polygon class="hive-top is-flag" points="263,108 283.5,87.5 324.5,87.5 345,108 324.5,128.5 283.5,128.5" /><g class="st-icon st-icon-on" transform="translate(304 108) matrix(0.894 -0.447 0.894 0.447 0 0) scale(1.5) translate(-12 -12)"><path d="M21 3L3 10.5l7 3 3 7.5zM10 13.5L21 3" /></g></g><g><path class="hive-wall" d="M171 198L191.5 218.5V274.5L171 254ZM191.5 218.5L232.5 218.5V274.5L191.5 274.5ZM232.5 218.5L253 198V254L232.5 274.5Z" /><path class="hex-shade" d="M232.5 218.5L253 198V254L232.5 274.5Z" /><path class="hive-line" d="M171 208L191.5 228.5H232.5L253 208M171 218L191.5 238.5H232.5L253 218M171 228L191.5 248.5H232.5L253 228M171 238L191.5 258.5H232.5L253 238M171 248L191.5 268.5H232.5L253 248" /><polygon class="hive-top" points="171,198 191.5,177.5 232.5,177.5 253,198 232.5,218.5 191.5,218.5" /><g class="st-icon" transform="translate(212 198) matrix(0.894 -0.447 0.894 0.447 0 0) scale(1.5) translate(-12 -12)"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6" /></g></g><g><path class="hive-wall" d="M79 280L99.5 300.5V320.5L79 300ZM99.5 300.5L140.5 300.5V320.5L99.5 320.5ZM140.5 300.5L161 280V300L140.5 320.5Z" /><path class="hex-shade" d="M140.5 300.5L161 280V300L140.5 320.5Z" /><path class="hive-line" d="M79 290L99.5 310.5H140.5L161 290" /><polygon class="hive-top" points="79,280 99.5,259.5 140.5,259.5 161,280 140.5,300.5 99.5,300.5" /><g class="st-icon" transform="translate(120 280) matrix(0.894 -0.447 0.894 0.447 0 0) scale(1.5) translate(-12 -12)"><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15l5 5" /></g></g>
+              <text class="iso-text" x="120" y="340.5" text-anchor="middle">Found</text><text class="iso-text" x="212" y="294.5" text-anchor="middle">Backup</text><text class="iso-text iso-text-hot" x="304" y="248.5" text-anchor="middle">Disputed</text>
+              <g transform="translate(46 406) matrix(0.894 -0.447 0.894 0.447 0 0)">
+                <rect class="iso-sheet" width="190" height="92" />
+                <text class="iso-label" x="12" y="20">Case 4821 · Retailer</text>
+                <text class="iso-text st-figure" x="12" y="47">$3,240 shortage</text>
+                <path class="st-rule" d="M12 62H178" />
+                <text class="iso-label" x="12" y="80">Awaiting your approval</text>
+              </g>
+            </svg>
+          </div>
+          <h3>Recover with AI agents</h3>
+          <p>Agents find every deduction, pull the backup and file the dispute. <span class="step-muted">They follow it until it's paid.</span></p>
+        </li>
+        <li class="step" data-reveal>
+          <div class="step-media" aria-hidden="true">
+            <svg class="b-iso st-iso" viewBox="0 0 400 480" preserveAspectRatio="xMidYMid meet">
+              <rect width="400" height="480" fill="url(#step-floor)" mask="url(#step-fade)" />
+              <path class="st-wire" d="M200 262L72 358M200 262L200 398M200 262L328 358" />
+              <g><path class="hive-wall" d="M154 112L177 135V285L154 262ZM177 135L223 135V285L177 285ZM223 135L246 112V262L223 285Z" /><path class="hex-shade" d="M223 135L246 112V262L223 285Z" /><path class="hive-line" d="M154 122L177 145H223L246 122M154 132L177 155H223L246 132M154 142L177 165H223L246 142M154 152L177 175H223L246 152M154 162L177 185H223L246 162M154 172L177 195H223L246 172M154 182L177 205H223L246 182M154 192L177 215H223L246 192M154 202L177 225H223L246 202M154 212L177 235H223L246 212M154 222L177 245H223L246 222M154 232L177 255H223L246 232M154 242L177 265H223L246 242M154 252L177 275H223L246 252" /><polygon class="hive-top is-flag" points="154,112 177,89 223,89 246,112 223,135 177,135" /></g>
+              <g><path class="hive-wall" d="M36 340L54 358V376L36 358ZM54 358L90 358V376L54 376ZM90 358L108 340V358L90 376Z" /><path class="hex-shade" d="M90 358L108 340V358L90 376Z" /><path class="hive-line" d="M36 350L54 368H90L108 350" /><polygon class="hive-top" points="36,340 54,322 90,322 108,340 90,358 54,358" /><g class="st-icon" transform="translate(72 340) matrix(0.894 -0.447 0.894 0.447 0 0) scale(1.5) translate(-12 -12)"><path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7zM4.5 7.7L12 12l7.5-4.3M12 12v8.5" /></g></g><text class="iso-text" x="72" y="398" text-anchor="middle">Inventory</text><g><path class="hive-wall" d="M164 380L182 398V416L164 398ZM182 398L218 398V416L182 416ZM218 398L236 380V398L218 416Z" /><path class="hex-shade" d="M218 398L236 380V398L218 416Z" /><path class="hive-line" d="M164 390L182 408H218L236 390" /><polygon class="hive-top" points="164,380 182,362 218,362 236,380 218,398 182,398" /><g class="st-icon" transform="translate(200 380) matrix(0.894 -0.447 0.894 0.447 0 0) scale(1.5) translate(-12 -12)"><path d="M4 10v4h3l8 4V6l-8 4zM18.5 9a4 4 0 0 1 0 6" /></g></g><text class="iso-text" x="200" y="438" text-anchor="middle">Marketing</text><g><path class="hive-wall" d="M292 340L310 358V376L292 358ZM310 358L346 358V376L310 376ZM346 358L364 340V358L346 376Z" /><path class="hex-shade" d="M346 358L364 340V358L346 376Z" /><path class="hive-line" d="M292 350L310 368H346L364 350" /><polygon class="hive-top" points="292,340 310,322 346,322 364,340 346,358 310,358" /><g class="st-icon" transform="translate(328 340) matrix(0.894 -0.447 0.894 0.447 0 0) scale(1.5) translate(-12 -12)"><path d="M12 3c3 2.2 5 5.6 5 9.2L15.2 16H8.8L7 12.2C7 8.6 9 5.2 12 3zM9.5 16l-2.5 4.5M14.5 16l2.5 4.5" /><circle cx="12" cy="10" r="1.8" /></g></g><text class="iso-text" x="328" y="398" text-anchor="middle">Next launch</text>
+              <path class="hex-guide" d="M252 112H276" />
+              <text class="chart-figure st-big" x="282" y="121">$184K</text>
+              <text class="iso-label" x="282" y="140">this quarter</text>
+            </svg>
+          </div>
+          <h3>Grow</h3>
+          <p>Recovered cash lands back in your account. <span class="step-muted">Ready for inventory, marketing and the next launch.</span></p>
+        </li>
+      </ol>
+    </section>

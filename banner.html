@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cypress Banner</title>
+    <meta name="description" content="Cypress is almost here. AI agents that recover deductions and match every remittance." />
+    <meta name="theme-color" content="#0c0c0c" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/src/banner.ts"></script>
+  </head>
+  <body class="banner-page">
+    <!--
+      The coming-soon banner, 1200 x 620 on desktop. Behind it is the cypress print, darkened,
+      with characters fading in and out over it (the same effect as the original hero).
+      Swap the photo by changing the img src; edit the words in place.
+    -->
+    <main class="banner">
+      <div class="banner-art" aria-hidden="true">
+        <img class="banner-photo" src="/src/assets/cypress-print.webp" width="2560" height="2270" alt="" />
+        <canvas class="banner-characters"></canvas>
+      </div>
+
+      <div class="banner-logo" role="img" aria-label="Cypress"></div>
+
+      <div class="banner-copy">
+        <h1 class="banner-title"><span>Cypress is</span> <span>almost here.</span></h1>
+        <p class="banner-lede">AI agents that recover deductions and match every remittance. Early access opens soon.</p>
+      </div>
+
+      <a class="banner-button" href="#early-access">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17L17 7M7 7h10v10" />
+        </svg>
+        Get early access
+      </a>
+    </main>
+  </body>
+</html>

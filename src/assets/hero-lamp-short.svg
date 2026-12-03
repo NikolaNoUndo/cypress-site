@@ -1,0 +1,7 @@
+<svg width="361" height="562" viewBox="0 0 361 562" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- The fixture only: cord, shade and rings. Its light is hero-lamp-short-light.svg, a separate layer so it can flicker. -->
+<line x1="181" y1="0" x2="181" y2="123" stroke-width="2" stroke="#2B2B2A"/>
+<path d="M166 137.5C166 129.492 172.492 123 180.5 123C188.508 123 195 129.492 195 137.5V159H166V137.5Z" fill="#2B2B2A"/>
+<rect x="164.5" y="152.5" width="32" height="4" rx="2" fill="#141414" stroke="#2B2B2A"/>
+<rect x="164.5" y="145.5" width="32" height="4" rx="2" fill="#141414" stroke="#2B2B2A"/>
+</svg>

@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-html
+*.log
+dist-live
+dist-site
+dist-soon
+dist-footer

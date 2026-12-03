@@ -1,0 +1,30 @@
+/*
+ * The wide card's chart (src/bento-chart.ts): one slab on the floor in the colours of the Fig. 01
+ * block: stone front (the area under the monthly curve), vermilion top. The hive-* faces below are shared with Fig. 01.
+ */
+.slab-front {
+  fill: #e6e3dc;
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.slab-top {
+  fill: var(--vermilion);
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.slab-months {
+  fill: none;
+  stroke: rgb(20 20 20 / 28%);
+  stroke-width: 0.8;
+}
+
+.b-iso .slab-figure {
+  fill: var(--ink);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+

@@ -1,0 +1,23 @@
+/* Ask: a two-message thread from Learns, on white with a hairline. */
+.b-thread {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 320px);
+}
+
+.b-thread .msg {
+  padding: 12px;
+  border: 1px solid var(--rule);
+  background: #fff;
+  box-shadow: none;
+}
+
+.section .b-thread .msg p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.b-thread .msg-file {
+  margin-top: 8px;
+}
+
