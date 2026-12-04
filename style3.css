@@ -1326,7 +1326,7 @@ h1 {
 /* Follow: the LinkedIn and X marks side by side, in place of their names. */
 .foot-social {
   display: flex;
-  gap: 16px;
+  gap: 14px;
 }
 
 .foot-col .foot-social li + li {
@@ -1339,8 +1339,8 @@ h1 {
 
 .foot-social svg {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   fill: currentColor;
 }
 
