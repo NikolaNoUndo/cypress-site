@@ -36,6 +36,7 @@ These build modes produce other pages:
 | `npm run build:soon` | Coming soon |
 | `npm run build:footer` | Footer only |
 | `npm run build:html` | Other single-file page builds |
+| `npm run build:plain` | The landing page as plain files in `dist-plain/`: `index.html`, `style.css`, `script.js` and `assets/`. This is what the `site` branch holds. |
 
 ## The page, top to bottom (`dark-grid.html`)
 

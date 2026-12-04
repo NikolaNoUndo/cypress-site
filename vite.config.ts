@@ -33,7 +33,51 @@ function singleFile(pageName: string): Plugin {
 /** Single-file builds into dist-<mode>: `html` folds index.html, `site` the landing page, `soon` the coming-soon page, `footer` the footer study. */
 const singlePages: Record<string, string> = { html: 'index.html', site: 'dark-grid.html', soon: 'coming-soon.html', footer: 'footer.html' };
 
+/**
+ * Names the landing page index.html in the plain build, and loads its script and styles as plain
+ * files (a deferred classic script, no crossorigin), so it also runs when opened by double-click.
+ */
+function asIndex(pageName: string): Plugin {
+  return {
+    name: 'as-index',
+    enforce: 'post',
+    generateBundle(_, bundle) {
+      const page = bundle[pageName];
+      if (page?.type !== 'asset') throw new Error(`${pageName} missing from the bundle`);
+      page.fileName = 'index.html';
+      page.source = String(page.source)
+        .replace(/<script type="module" crossorigin src="([^"]+)"><\/script>/, '<script defer src="$1"></script>')
+        .replace(/ crossorigin(?=[ >])/g, '');
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
+  // The plain build (dist-plain, pushed to the `site` branch): the landing page as plain files anyone can
+  // read and host, index.html, style.css, script.js and assets/, unminified.
+  if (mode === 'plain') {
+    return {
+      base: './',
+      build: {
+        outDir: 'dist-plain',
+        assetsInlineLimit: 0,
+        modulePreload: false,
+        minify: false,
+        cssMinify: false,
+        cssCodeSplit: false,
+        rollupOptions: {
+          input: 'dark-grid.html',
+          output: {
+            format: 'iife',
+            entryFileNames: 'script.js',
+            assetFileNames: (asset) => (asset.names.some((n) => n.endsWith('.css')) ? 'style.css' : 'assets/[name][extname]'),
+          },
+        },
+      },
+      plugins: [asIndex('dark-grid.html')],
+    };
+  }
+
   const singlePage = singlePages[mode];
   if (!singlePage) {
     return {
