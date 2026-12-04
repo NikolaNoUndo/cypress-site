@@ -1,23 +1,57 @@
 # Cypress site: notes for agents
 
-Read `README.md` first. It covers the product, the page structure, the build and the design rules.
+The marketing site for Cypress, as plain files with no build step:
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The page, every section in order, with the illustrations drawn inline as SVG. |
+| `style.css` | All the styles: the tokens first, then the hero and grid, then the sections below it. |
+| `script.js` | All the behaviour, one plain script. Each part starts with a comment naming the module it came from, such as `// src/hero-field.ts`. |
+| `assets/` | Images and fonts. |
+
+Open `index.html` by double-click, or serve the folder with any static server (for example `npx serve .`). There is nothing to install or build.
+
+## What Cypress does
+
+Cypress helps food and consumer-goods (CPG) brands get back money that big retailers wrongly hold back, then makes that money earn more.
+
+When a retailer pays a brand, it keeps part back as deductions: promotion fees, shortages, compliance fines, pricing gaps, spoils. Many are mistakes. Recovering them means logging into each retailer portal, finding the proof and filing disputes, so small brands often just lose the money.
+
+1. **Connect:** the brand links its accounting software, EDI and retailer portals.
+2. **Recover:** AI agents pull the documents, match them, file the disputes and follow them until they're paid.
+3. **Approve:** the brand only approves.
+4. **Put the cash to work:** recovered cash goes into treasury products, so it earns a return.
+
+The copy, figures and animations map to these steps. All amounts, PO numbers and retailer cases are made up; keep them believable.
+
+## The page, top to bottom
+
+| Section | What it is |
+| --- | --- |
+| Hero | The nav (it appears only here), headline, buttons, lede and stats, between two hanging lamps that light the hero. |
+| Proof | A strip of customer and investor logos. |
+| How it works | Connect, Recover, Grow: three photos, each with a Cypress app screen (`.lx`) rising from it. |
+| Solutions | Isometric wireframe panels on a dark background. |
+| Use cases | "Every deduction, worked." The open case's title, copy and step timer, the list of cases, and a Cypress screen centred on one photo. |
+| Agents that learn | Two chat threads that play like live chats, inside a window frame with a draggable tab. |
+| Industries | A bento of light isometric line drawings: Cash back, Ask, Portals and Matched, plus the Disputes list. |
+| Footer | Link columns, with a storefront street along the bottom. |
 
 ## Working agreements
 
-- Work in code. The page is `dark-grid.html`, with its styles and scripts in `src/` and the illustration generators in `scripts/`.
-- Before changing a section, copy its current version into `archive/`, and never delete one. Update the section's HTML comment so it names where the earlier version went.
-- After any change, run the full build:
-  1. `node scripts/gen-solutions-wire.mjs`
-  2. `node scripts/gen-industries-wire.mjs`
-  3. `npx tsc --noEmit -p .`
-  4. `npm run build:site`
-- Check visual changes by screenshotting the built `dist-site/dark-grid.html`.
-- Follow the design rules in the README. In short:
-  - Source Serif 4 in semibold, Geist for everything else.
-  - The existing colours, with vermilion only for what is live.
-  - Square corners.
-  - Headlines of two lines at most.
-  - Calm motion that respects reduced motion.
-  - The nav only in the hero.
-- Copy is short, plain and about retail. Every story maps to Connect, Recover, Approve, then put the cash to work in treasury products.
-- Treat amounts, PO numbers and retailer cases as made up, and keep them believable.
+- Work only in `index.html`, `style.css`, `script.js` and `assets/`. Keep the repository to these files plus this one; don't add build tools, config files or folders.
+- The wireframe illustrations are inline SVG in `index.html`, drawn on a fixed projection. Change them by editing that markup, keeping each drawing's classes (`w-l`, `w-r`, `w-t`, `w-hot`, `w-dash` and so on) and `data-*` attributes, which `style.css` and `script.js` rely on.
+- Check every visual change in a browser at desktop and phone widths before calling it done, and with reduced motion on.
+- Commit or push only when asked.
+- The source this was built from (Vite, TypeScript, the scripts that drew the illustrations, and an archive of earlier versions) is in the git history, tagged `source/random-product-design-screen-animations`. Restore it from there only if a change can't reasonably be made in the plain files, such as redrawing an illustration from scratch.
+
+## Design rules
+
+- **Fonts:** headlines in Source Serif 4, semibold (600); all UI and body text in Geist (`--font-sans`); no monospace fonts.
+- **Colours:** ink `#141414`, paper `#f3f2ef`, vermilion `#e2461f`. Vermilion only marks what is live, or the money. Don't change the colours without asking.
+- **Corners:** square everywhere, 0px rounding.
+- **Headlines:** two lines at most.
+- **Motion:** calm, with no extra effects. Every animation respects `prefers-reduced-motion`.
+- **Illustrations:** crisp vectors with non-scaling, solid-colour strokes.
+- **Nav:** only in the hero.
+- **Copy:** short, plain and about retail. Every story maps to Connect, Recover, Approve, then putting the cash to work in treasury products.
