@@ -1,0 +1,94 @@
+/* Archived: the styles of the hero's field of blocks as a smaller captioned band (archive/gen-hero-wire-field.mjs). */
+
+/*
+ * The field of blocks along the hero's bottom edge (scripts/gen-hero-wire.mjs), inside the frame
+ * lines: gaps on the left, vermilion blocks dropping into them in the middle, the stacks climbing to
+ * the right. It fades out at both ends. The blocks take the .wire rules in sections.css; these are
+ * the parts only the hero has. Earlier drawings' styles: archive/hero-street.css, hero-pipeline.css.
+ */
+.grid-hero > .hero-flow {
+  width: min(1300px, 100% - 32px);
+  padding-bottom: 24px;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+}
+
+.hero-flow-inner {
+  position: relative;
+}
+
+.hero-flow .hero-wire {
+  position: static;
+  display: block;
+  height: auto;
+}
+
+/* A recovered block drops into its gap, stays, and clears for the next round; each one's delay runs
+   the drops across the field from left to right. */
+.hero-wire .h-fill {
+  animation: hero-fill 9s cubic-bezier(0.3, 0, 0.2, 1) infinite backwards;
+}
+
+@keyframes hero-fill {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+
+  7%,
+  92% {
+    transform: none;
+    opacity: 1;
+  }
+
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+/* The captions under the field, each at the left edge of its part. */
+.hero-flow-steps {
+  position: relative;
+  height: 20px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-flow-steps li {
+  position: absolute;
+  top: 0;
+  color: var(--stone);
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+}
+
+.hero-flow-steps strong {
+  margin-right: 8px;
+  color: var(--paper);
+  font-weight: 500;
+}
+
+/* Narrow screens keep the drawing at a readable size and show the gaps filling and the climb starting. */
+@media (max-width: 900px) {
+  .hero-flow-inner {
+    width: 860px;
+    margin-left: 50%;
+    transform: translateX(-56%);
+  }
+
+  /* Only the names fit here. */
+  .hero-flow-steps span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-wire .h-fill {
+    animation: none;
+  }
+}
+

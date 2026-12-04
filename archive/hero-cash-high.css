@@ -1,0 +1,175 @@
+/* Archived: the styles of the hero's field of cash when it sat 64px under the stats, before it was lowered 32px. */
+
+/*
+ * The field of cash along the hero's bottom edge (scripts/gen-hero-wire.mjs): banded bundles in
+ * stacks, gaps on the left and the stacks climbing to the right. It fills the frame from line to line and is cut off by them, so nothing shows in the
+ * side gutters; it has no base of its own and stands on the hero's bottom edge, the line the proof
+ * strip draws. Its empty upper part tucks up under the copy, so the climb rises beside the stats. The
+ * boxes take the .wire rules in sections.css; these are the parts only the hero has.
+ * src/hero-field.ts lifts the stacks under the pointer and, as it comes onto a place, some of the
+ * time lets money fall there. Nothing moves otherwise.
+ * Earlier drawings' styles: archive/hero-cash-hover.css, hero-cash-rain.css, hero-cash-still.css, hero-cash-inset.css, hero-cash-steep.css, hero-cash-wide.css, hero-field.css, hero-street.css,
+ * hero-pipeline.css.
+ */
+.grid-hero > .hero-flow {
+  z-index: 3;
+  display: flex;
+  justify-content: flex-end;
+  /* The frame's width (hero-guides-frame): 100% here is the hero inside its 16px side padding. */
+  width: min(1300px, 100%);
+  /* The tuck is a share of the frame's width, like the drawing's height, so it keeps its share of it.
+     At this share the tallest stack under the stats stops 64px short of them. */
+  margin-top: calc(min(1300px, 100%) * -0.065);
+  /* Cut off at the frame lines (a pixel in, so the lines stay in view) and at the hero's bottom line,
+     and left open above, where the falling bundles come in. */
+  clip-path: inset(-200px 1px 0);
+}
+
+.hero-flow .hero-wire {
+  position: static;
+  display: block;
+  flex: none;
+  width: max(100%, 900px);
+  height: auto;
+  overflow: visible;
+}
+
+/* The floor between the stacks: a flat step up from the ink, with no outline. */
+.hero-wire .h-floor {
+  fill: var(--tile);
+  stroke: none;
+  pointer-events: none;
+}
+
+/* The copy lies over the tucked part of the drawing; only its own text and buttons take the pointer. */
+.grid-copy {
+  pointer-events: none;
+}
+
+.grid-copy > * {
+  pointer-events: auto;
+}
+
+/* The paper band round each bundle, a flat strip with no outline: grey on a grey stack, paper on a vermilion one. */
+.hero-wire .h-strap {
+  fill: var(--wire);
+  stroke: none;
+  pointer-events: none;
+}
+
+.hero-wire .h-strap.is-hot {
+  fill: var(--paper);
+}
+
+/*
+ * Money falls where the pointer goes (hero-field.ts), not every time. On a stack, a dashed mark
+ * (h-aim) shows where a bundle will land, and the bundle (h-drop) comes down from --fall above,
+ * gathering speed, bounces once and settles. On a gap on the left, its own vermilion stack (h-won)
+ * falls in the same way (is-in). After a while each lifts a little and fades (is-leaving). The fall
+ * is on translate, so the pointer's lift (a transform) adds to it.
+ */
+.hero-wire .h-drop {
+  pointer-events: none;
+}
+
+.hero-wire .h-drop,
+.hero-wire .h-won.is-in {
+  animation: hero-drop 0.8s backwards;
+}
+
+@keyframes hero-drop {
+  0% {
+    translate: 0 calc(var(--fall, 120px) * -1);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.9, 0.5);
+  }
+
+  14% {
+    opacity: 1;
+  }
+
+  64% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+
+  80% {
+    translate: 0 -3px;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+
+  100% {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+.hero-wire .h-aim {
+  fill: none;
+  stroke: var(--vermilion);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+  pointer-events: none;
+  opacity: 0;
+  animation: hero-aim 0.8s ease;
+}
+
+@keyframes hero-aim {
+  20%,
+  58% {
+    opacity: 0.9;
+  }
+
+  70% {
+    opacity: 0;
+  }
+}
+
+.hero-wire .h-won {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-wire .h-won.is-in {
+  opacity: 1;
+}
+
+.hero-wire g.is-leaving,
+.hero-wire .h-won.is-in.is-leaving {
+  opacity: 0;
+  translate: 0 -8px;
+  transition:
+    opacity 0.45s ease,
+    translate 0.45s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+/* The stack under the pointer shows its edges. */
+.hero-wire [data-at] :is(.w-l, .w-r, .w-t) {
+  transition: stroke 0.2s ease;
+}
+
+@media (hover: hover) {
+  .hero-wire [data-at]:hover :is(.w-l, .w-r, .w-t) {
+    stroke: rgb(243 242 239 / 80%);
+  }
+}
+
+/* Narrow screens keep the drawing at a readable size and show its right end, the climb, with less of it under the copy. */
+@media (max-width: 900px) {
+  .grid-hero > .hero-flow {
+    margin-top: -40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-wire .h-drop,
+  .hero-wire .h-won.is-in {
+    animation: none;
+  }
+
+  .hero-wire g.is-leaving,
+  .hero-wire .h-won.is-in.is-leaving {
+    transition: none;
+  }
+}
+

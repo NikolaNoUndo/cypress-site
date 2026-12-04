@@ -1,7 +1,8 @@
 // The isometric wireframe kit shared by the Solutions panels (gen-solutions-wire.mjs) and the
 // Industries cards (gen-industries-wire.mjs): world-to-panel projection, boxes, hexagonal prisms,
 // coin stacks, floor outlines, dashed arcs (with travelers) and guides, on a dotted hexagon floor.
-// Colours and motion are the .wire rules in src/sections.css.
+// Colours and motion are the .wire rules in src/sections.css. The hero's field of cash
+// (gen-hero-wire.mjs) uses the same boxes in a flat-on projection (proj: 'oblique'), with no floor.
 
 const C30 = Math.cos(Math.PI / 6);
 export const f = (n) => (Math.round(n * 10) / 10).toString();
@@ -9,28 +10,38 @@ export const f = (n) => (Math.round(n * 10) / 10).toString();
 /**
  * One panel's drawing. cls is added to the svg's class (is-paper for the light cards); hr is the
  * side of the floor's hexagons in world units, so they keep their size on screen at a smaller s.
+ * proj 'oblique' turns the boxes' left faces flat to the viewer, with depth running up to the right
+ * at half scale, so a scene can run along a wide band (recede sets how far each unit of depth moves
+ * a point right and up); floor: false leaves the hexagon floor out.
  */
-export function scene({ id, W, H = 352, s, oy = H * 0.56, cls = '', hr = 0.55 }) {
-  const ox = W / 2;
+export function scene({ id, W, H = 352, s, ox = W / 2, oy = H * 0.56, cls = '', hr = 0.55, proj = 'iso', recede = [0.5, 0.25], floor: hasFloor = true }) {
+  const oblique = proj === 'oblique';
   const items = [];
   const floor = [];
   const over = [];
   /** World (x, y, z) to the panel: x runs down to the right, y down to the left, z up. */
-  const P = (x, y, z = 0) => [ox + (x - y) * C30 * s, oy + (x + y) * 0.5 * s - z * s];
+  const P = oblique
+    ? (x, y, z = 0) => [ox + (x - y * recede[0]) * s, oy + (y * recede[1] - z) * s]
+    : (x, y, z = 0) => [ox + (x - y) * C30 * s, oy + (x + y) * 0.5 * s - z * s];
   /** A point by where it sits across the panel (u) and how near it is (m). */
-  const at = (u, m) => [(m + u) / 2, (m - u) / 2];
+  const at = oblique ? (u, m) => [u, m] : (u, m) => [(m + u) / 2, (m - u) / 2];
   const pt = (p) => P(...p).map(f).join(' ');
   const poly = (ps, close = true) => 'M' + ps.map(pt).join('L') + (close ? 'Z' : '');
   const add = (depth, svg) => items.push({ depth, svg });
+  /** Markup drawn under every object (the floor layer), or over them all. */
+  const under = (svg) => floor.push(svg);
+  const overlay = (svg) => over.push(svg);
   const defs = [];
   /**
    * An object's group. Pieces with the same obj act together; act marks the ones that do something
-   * when the pointer is on them (src/wire-objects.ts), cls and style hook their moves in CSS.
+   * when the pointer is on them (src/wire-objects.ts), cls and style hook their moves in CSS, and
+   * data adds data-* attributes for a script to read.
    */
   const open = (o) => {
     const a = [];
     if (o.obj) a.push(`data-obj="${o.obj}"`);
     if (o.act) a.push('data-act');
+    for (const [k, v] of Object.entries(o.data ?? {})) a.push(`data-${k}="${v}"`);
     if (o.cls) a.push(`class="${o.cls}"`);
     if (o.style) a.push(`style="${o.style}"`);
     return a.length ? `<g ${a.join(' ')}>` : '<g>';
@@ -437,7 +448,7 @@ export function scene({ id, W, H = 352, s, oy = H * 0.56, cls = '', hr = 0.55 })
     // belong to its neighbours), so every edge is drawn once and the dots stay even.
     const HR = hr;
     let hexes = '';
-    for (let i = -80; i <= 80; i++) {
+    for (let i = -80; hasFloor && i <= 80; i++) {
       for (let j = -80; j <= 80; j++) {
         const cx = i * 1.5 * HR;
         const cy = (j + (i & 1 ? 0.5 : 0)) * Math.sqrt(3) * HR;
@@ -449,9 +460,13 @@ export function scene({ id, W, H = 352, s, oy = H * 0.56, cls = '', hr = 0.55 })
     items.sort((p, q) => p.depth - q.depth);
     return [
       `<svg class="wire${cls ? ` ${cls}` : ''}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">`,
-      `<defs>${defs.join('')}<radialGradient id="${id}-g" cx="0.5" cy="0.56" r="0.62"><stop offset="0.45" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient>`,
-      `<mask id="${id}-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#${id}-g)" /></mask></defs>`,
-      `<g mask="url(#${id}-fade)"><path class="w-grid is-hex" d="${hexes}" /></g>`,
+      ...(hasFloor
+        ? [
+          `<defs>${defs.join('')}<radialGradient id="${id}-g" cx="0.5" cy="0.56" r="0.62"><stop offset="0.45" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient>`,
+          `<mask id="${id}-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#${id}-g)" /></mask></defs>`,
+          `<g mask="url(#${id}-fade)"><path class="w-grid is-hex" d="${hexes}" /></g>`,
+        ]
+        : [defs.length ? `<defs>${defs.join('')}</defs>` : '']),
       floor.join(''),
       items.map((i) => i.svg).join(''),
       over.join(''),
@@ -462,5 +477,6 @@ export function scene({ id, W, H = 352, s, oy = H * 0.56, cls = '', hr = 0.55 })
   return {
     P, at, um, box, plate, laptop, monitor, checkout, shelf, store, truck, pallet, magnifier,
     coins, hex, outline, zone, cage, dot, route, walletPanel, arc, guide, svg,
+    poly, add, under, overlay,
   };
 }

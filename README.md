@@ -22,6 +22,7 @@ npm install
 npm run dev            # dev server; open /dark-grid.html
 
 # full site build
+node scripts/gen-hero-wire.mjs
 node scripts/gen-solutions-wire.mjs
 node scripts/gen-industries-wire.mjs
 npx tsc --noEmit -p .
@@ -40,7 +41,7 @@ These build modes produce other pages:
 
 | Section | What it is | Code |
 | --- | --- | --- |
-| Hero | The nav (it appears only here), headline, lede, stats and side lamps. | `src/hero-lamps.ts` |
+| Hero | The nav (it appears only here), headline, lede and stats, over one abstract drawing along the bottom edge, standing on the hero's bottom line and filling the frame from line to line: a field of banded bundles of cash with gaps on the left (deductions held back) and stacks climbing to the right (the cash put to work). It stands still until the pointer is on it: the stacks lift under it, and as it comes onto a place, some of the time, vermilion money falls there (a gap's missing stack, or bundles piling onto a stack while it stays), then lifts away after a few seconds. | `scripts/gen-hero-wire.mjs`, `src/hero-field.ts` |
 | Proof | A strip of customer and investor logos. | |
 | How it works | Connect, Recover, Grow: three photos, each with a Cypress app screen (`.lx`) rising from it. | |
 | Solutions | Isometric wireframe panels on a dark background. | `scripts/gen-solutions-wire.mjs`, `src/sol-stories.ts`, `src/wire-objects.ts` |
@@ -49,7 +50,7 @@ These build modes produce other pages:
 | Industries | A bento of light isometric line drawings: Cash back (coins along a dotted route into a wallet), Ask, Portals and Matched, plus the Disputes list. | `scripts/gen-industries-wire.mjs`, `src/bento-stories.ts` |
 | Footer | Link columns, with a storefront street along the bottom. | |
 
-`scripts/wire-scene.mjs` is the shared isometric drawing kit: boxes, plates, hexes, stores, trucks, coins, routes and the wallet panel. The two `gen-*` scripts use it to rewrite their blocks inside `dark-grid.html`, so edit those scripts rather than the generated markup.
+`scripts/wire-scene.mjs` is the shared isometric drawing kit: boxes, plates, hexes, stores, trucks, coins, routes and the wallet panel. The three `gen-*` scripts use it to rewrite their blocks inside `dark-grid.html`, so edit those scripts rather than the generated markup. The hero's field uses the kit's flat-on projection (`proj: 'oblique'`), which lets a scene run wide instead of deep.
 
 Styles live in:
 

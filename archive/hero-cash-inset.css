@@ -1,0 +1,132 @@
+/* Archived: the styles of the hero's field of cash with the 48px left inset (archive/gen-hero-wire-cash-inset.mjs). */
+
+/*
+ * The field of cash along the hero's bottom edge (scripts/gen-hero-wire.mjs): banded bundles in
+ * stacks, gaps on the left, vermilion bundles dropping into them in the middle, the stacks climbing
+ * to the right. It starts 48px in from the left frame line with an end of its own, and runs to the
+ * right one, which cuts it off, so nothing shows in the side gutters; it has no base of its own and stands on the hero's bottom edge, the line the proof
+ * strip draws. Its empty upper part tucks up under the copy, so the climb rises beside the stats. The
+ * boxes take the .wire rules in sections.css; these are the parts only the hero has.
+ * src/hero-field.ts lifts the stacks under the pointer and gives a gap near it its bundle back.
+ * Earlier drawings' styles: archive/hero-cash-wide.css, hero-field.css, hero-street.css,
+ * hero-pipeline.css.
+ */
+.grid-hero > .hero-flow {
+  z-index: 3;
+  display: flex;
+  justify-content: flex-end;
+  /* The frame's width (hero-guides-frame): 100% here is the hero inside its 16px side padding. */
+  width: min(1300px, 100%);
+  /* The field begins this far in from the left frame line. */
+  padding-left: 48px;
+  /* The tuck is a share of the frame's width, like the drawing's height, so it keeps its share of it. */
+  margin-top: calc(min(1300px, 100%) * -0.088);
+  overflow: hidden;
+  /* A pixel in at each side, so the frame lines themselves stay in view. */
+  clip-path: inset(0 1px);
+}
+
+.hero-flow .hero-wire {
+  position: static;
+  display: block;
+  flex: none;
+  width: max(100%, 900px);
+  height: auto;
+}
+
+/* The floor between the stacks: a flat step up from the ink, with no outline. */
+.hero-wire .h-floor {
+  fill: var(--tile);
+  stroke: none;
+  pointer-events: none;
+}
+
+/* The copy lies over the tucked part of the drawing; only its own text and buttons take the pointer. */
+.grid-copy {
+  pointer-events: none;
+}
+
+.grid-copy > * {
+  pointer-events: auto;
+}
+
+/* The paper band round each bundle, a flat strip with no outline: grey on a grey stack, paper on a vermilion one. */
+.hero-wire .h-strap {
+  fill: var(--wire);
+  stroke: none;
+  pointer-events: none;
+}
+
+.hero-wire .h-strap.is-hot {
+  fill: var(--paper);
+}
+
+/* A recovered bundle drops into its gap, stays, and clears for the next round; each one's delay runs
+   the drops across the field from left to right. */
+.hero-wire .h-fill {
+  animation: hero-fill 9s cubic-bezier(0.3, 0, 0.2, 1) infinite backwards;
+}
+
+@keyframes hero-fill {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+
+  7%,
+  92% {
+    transform: none;
+    opacity: 1;
+  }
+
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+/* A gap on the left gets its bundle back while the pointer is near (hero-field.ts adds is-in). */
+.hero-wire .h-won {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-20px);
+  transition:
+    transform 0.5s cubic-bezier(0.3, 0, 0.2, 1),
+    opacity 0.3s ease;
+}
+
+.hero-wire .h-won.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* The stack under the pointer shows its edges. */
+.hero-wire [data-at] :is(.w-l, .w-r, .w-t) {
+  transition: stroke 0.2s ease;
+}
+
+@media (hover: hover) {
+  .hero-wire [data-at]:hover :is(.w-l, .w-r, .w-t) {
+    stroke: rgb(243 242 239 / 80%);
+  }
+}
+
+/* Narrow screens keep the drawing at a readable size and show its right end, the climb, with less of it under the copy. */
+@media (max-width: 900px) {
+  .grid-hero > .hero-flow {
+    margin-top: -40px;
+    /* The left end is off the screen here, so there is nothing to inset. */
+    padding-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-wire .h-fill {
+    animation: none;
+  }
+
+  .hero-wire .h-won {
+    transition: none;
+  }
+}
+

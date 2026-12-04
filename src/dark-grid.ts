@@ -8,7 +8,7 @@ import { startReveals } from './sections';
 import { startSolutionStories } from './sol-stories';
 import { startLearnStory } from './learn-story';
 import { startWinTab } from './win-tab';
-import { startHeroLamps } from './hero-lamps';
+import { startHeroField } from './hero-field';
 import { startWireObjects } from './wire-objects';
 import { startBentoStories } from './bento-stories';
 import { startUseCases } from './use-cases';
@@ -36,9 +36,11 @@ toggle.addEventListener('click', () => {
 
 // The nav stays in the hero: it scrolls away with the page and doesn't follow the reader down.
 
-// The hero is static now. The network web (hero-network.ts) and the tile field (grid-field.ts) are
-// kept: archive/hero-network.html has the markup that startHeroNetwork drew into.
-startHeroLamps(document.querySelectorAll<HTMLElement>('.hero-lamp'));
+// The hero's field of cash drops its recovered bundles on CSS alone (scripts/gen-hero-wire.mjs);
+// startHeroField adds the pointer. The network web (hero-network.ts) and the tile field (grid-field.ts)
+// are kept: archive/hero-network.html has the markup that startHeroNetwork drew into. The hanging
+// lamps' scroll lift is in archive/hero-lamps.ts.
+startHeroField(document.querySelector<SVGSVGElement>('.hero-wire'));
 startReveals();
 startSolutionStories(document.querySelectorAll<HTMLElement>('.sk[data-story]'));
 startWireObjects(document.querySelectorAll<HTMLElement>('.sol-art'));
