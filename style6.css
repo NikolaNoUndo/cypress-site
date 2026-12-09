@@ -1,0 +1,2132 @@
+/*
+ * Index 6's styles (Index 5's, with the abstract illustrations at the very end): the fonts, the tokens and base rules, the sidebar and the hero.
+ * Square corners, vermilion only for what is live or the money, and every motion respects
+ * prefers-reduced-motion.
+ */
+
+/* geist-cyrillic-ext-wght-normal */
+@font-face {
+  font-family: 'Geist Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./assets/geist-cyrillic-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+
+/* geist-cyrillic-wght-normal */
+@font-face {
+  font-family: 'Geist Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./assets/geist-cyrillic-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+
+/* geist-vietnamese-wght-normal */
+@font-face {
+  font-family: 'Geist Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./assets/geist-vietnamese-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+
+/* geist-latin-ext-wght-normal */
+@font-face {
+  font-family: 'Geist Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./assets/geist-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* geist-latin-wght-normal */
+@font-face {
+  font-family: 'Geist Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./assets/geist-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* source-serif-4-cyrillic-ext-opsz-normal */
+@font-face {
+  font-family: 'Source Serif 4 Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url(./assets/source-serif-4-cyrillic-ext-opsz-normal.woff2) format('woff2-variations');
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+
+/* source-serif-4-cyrillic-opsz-normal */
+@font-face {
+  font-family: 'Source Serif 4 Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url(./assets/source-serif-4-cyrillic-opsz-normal.woff2) format('woff2-variations');
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+
+/* source-serif-4-greek-opsz-normal */
+@font-face {
+  font-family: 'Source Serif 4 Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url(./assets/source-serif-4-greek-opsz-normal.woff2) format('woff2-variations');
+  unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;
+}
+
+/* source-serif-4-vietnamese-opsz-normal */
+@font-face {
+  font-family: 'Source Serif 4 Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url(./assets/source-serif-4-vietnamese-opsz-normal.woff2) format('woff2-variations');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+
+/* source-serif-4-latin-ext-opsz-normal */
+@font-face {
+  font-family: 'Source Serif 4 Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url(./assets/source-serif-4-latin-ext-opsz-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* source-serif-4-latin-opsz-normal */
+@font-face {
+  font-family: 'Source Serif 4 Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url(./assets/source-serif-4-latin-opsz-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root {
+  --paper: #f3f2ef;
+  --ink: #141414;
+  --vermilion: #e2461f;
+  --vermilion-deep: #b8361a;
+  --card: #fbfaf8;
+  --vermilion-pale: #fae8e1;
+  --sand: #f0eeea;
+  --stone-light: #d2d1cd;
+  --ink-72: rgb(20 20 20 / 72%);
+  --ink-64: rgb(20 20 20 / 64%);
+  --ink-28: rgb(20 20 20 / 28%);
+  --ink-10: rgb(20 20 20 / 10%);
+  --paper-72: rgb(243 242 239 / 72%);
+  --paper-64: rgb(243 242 239 / 64%);
+  --grid-on-ink: rgb(243 242 239 / 9%);
+  --tile: #1c1c1b;
+  --tile-raised: #242423;
+
+  --font-display: 'Source Serif 4 Variable', Georgia, serif;
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  /* No monospace fonts anywhere on this site. */
+
+  /* Fine grey film grain, like the photos', for the blurred panels laid over them. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+
+  --side: 304px;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 3px;
+}
+
+/*
+ * The sidebar: the logo, the pages, then the two actions, fixed on the left while the page
+ * scrolls. The current page is in ink, the rest a step quieter.
+ */
+.side {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  width: var(--side);
+  /* 87px under the 26px lines leaves the last link's letters 92px off the bottom, as the logo is off the top. */
+  padding: 92px 0 87px 76px;
+  border-right: 1px solid var(--ink-10);
+}
+
+.side-logo,
+.side-logo svg {
+  display: block;
+  width: 125px;
+  height: auto;
+}
+
+.side-toggle {
+  display: none;
+}
+
+.side-nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.side-nav ul {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.side-map {
+  position: relative;
+  margin-top: 30px;
+}
+
+.side-nav a {
+  color: var(--ink-64);
+  font-size: 14px;
+  line-height: 26px;
+  letter-spacing: 0.2px;
+  transition: color 160ms ease;
+}
+
+.side-nav a[aria-current] {
+  color: var(--ink);
+}
+
+.side-nav li > a {
+  display: block;
+  width: fit-content;
+}
+
+/*
+ * Under Home, this page's sections, set in a step, with a straight hairline track beside them.
+ * An ink bar on it marks the section on screen, whose name turns ink, and slides as the page
+ * scrolls. script6.js draws both from where the links sit; without it there is no track.
+ */
+.side-line {
+  position: absolute;
+  top: 0;
+  left: -24px;
+  width: 48px;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.side-line-path {
+  fill: none;
+  stroke: var(--ink-28);
+  stroke-width: 1;
+}
+
+.side-mark {
+  fill: var(--ink);
+  transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-mark {
+    transition: none;
+  }
+}
+
+.side-nav .side-sections {
+  margin: 10px 0;
+  padding-left: 19px;
+}
+
+.side-sections a {
+  font-size: 13px;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+/* The two actions, plain links in the pages' style, sit at the foot of the sidebar. */
+.side-nav .side-actions {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+@media (hover: hover) {
+  .side-nav a:hover {
+    color: var(--ink);
+  }
+}
+
+/* The hero: the headline, a lead line and a quieter one, the buttons, then the figure. */
+.hero {
+  margin-left: var(--side);
+  padding: 88px 128px 12px 64px;
+}
+
+h1 {
+  margin: 0;
+  font: 600 56px / 1.1 var(--font-display);
+  letter-spacing: -1.2px;
+}
+
+/* The lead and the quieter line under the headline share one colour. */
+.hero-lead,
+.hero-support {
+  max-width: 720px;
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-64);
+}
+
+/* The two lines read as one paragraph, spaced like the problem's. */
+.hero-support {
+  margin-top: 0;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 16px;
+  font-size: 15px;
+  line-height: 1;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.button svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.button-vermilion {
+  background: var(--vermilion);
+  color: var(--paper);
+}
+
+.button-card {
+  border: 1px solid var(--ink-10);
+  background: var(--card);
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .button-vermilion:hover {
+    background: var(--vermilion-deep);
+  }
+
+  .button-card:hover {
+    border-color: var(--ink-28);
+  }
+}
+
+/* The figure runs out to the page's right edge; the drawing stays 1136 wide and scales down below that. */
+.hero-figure {
+  margin: 40px -128px 0 0;
+  overflow: hidden;
+}
+
+.hero-figure .fit {
+  max-width: 1136px;
+  margin-inline: 0;
+  /* On shorter screens it gives up size (keeping its shape), so the logos' band shows under it. */
+  width: min(100%, max(568px, (100svh - 400px) * 2.705));
+}
+
+/* The sections under the hero sit beside the sidebar too, a hairline above the first. */
+.problem,
+.proof,
+.sol {
+  margin-left: var(--side);
+}
+
+.problem,
+.twist,
+.cta,
+.foot {
+  position: relative;
+  border-top: 1px solid var(--ink-10);
+}
+
+/* Above each section on paper: a 12px strip of fine 45° lines under the hairline. */
+.problem::before,
+.twist::before,
+.cta::before,
+.foot::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 12px;
+  border-bottom: 1px solid var(--ink-10);
+  background: repeating-linear-gradient(135deg, transparent 0 3px, rgb(20 20 20 / 14%) 3px 4px);
+}
+
+.problem h2,
+.sol h2 {
+  margin: 0;
+  font: 600 32px / 40px var(--font-display);
+  letter-spacing: -0.4px;
+}
+
+.problem h2 span,
+.sol h2 span {
+  display: block;
+}
+
+.sol-lede {
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-72);
+}
+
+/*
+ * Plate drawings (the problem's honeycomb): the drawing, and its labels in a second SVG on top
+ * so the shadows stay off the type.
+ */
+.problem {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 120px 128px 120px 64px;
+}
+
+/* The copy runs the drawing's height: the headline and line at the top, the button at the foot. */
+.problem-copy {
+  display: flex;
+  flex: 0 0 380px;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.problem-copy p {
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-64);
+}
+
+.problem-figure {
+  flex: 0 1 556px;
+  min-width: 0;
+  margin: 0;
+}
+
+/*
+ * Proof: the investors, then the brands, on a photo under an ink wash, with the paper
+ * sections' strip of 45° lines above the band and again below it.
+ */
+.proof {
+  position: relative;
+  padding: 13px 0;
+  border-top: 1px solid var(--ink-10);
+  border-bottom: 1px solid var(--ink-10);
+  color: var(--paper-72);
+}
+
+.proof::before,
+.proof::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 12px;
+  background: repeating-linear-gradient(135deg, transparent 0 3px, rgb(20 20 20 / 14%) 3px 4px);
+}
+
+.proof::before {
+  top: 0;
+  border-bottom: 1px solid var(--ink-10);
+}
+
+.proof::after {
+  bottom: 0;
+  border-top: 1px solid var(--ink-10);
+}
+
+.proof-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 56px 64px 64px;
+  background: var(--ink);
+}
+
+.proof-photo,
+.proof-inner::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* A brand book photo, its paper, darkening and grain already baked in. */
+.proof-photo {
+  object-fit: cover;
+}
+
+/* The same ink wash as the call to action. */
+.proof-inner::before {
+  content: "";
+  z-index: 1;
+  background: rgb(20 20 20 / 52%);
+}
+
+.proof-inner > :not(.proof-photo) {
+  position: relative;
+  z-index: 2;
+}
+
+.proof-label {
+  margin: 0;
+  color: var(--paper);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.proof-chips,
+.proof-logos {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proof-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.proof-chips li {
+  padding: 5px 10px;
+  background: var(--grain), rgb(20 20 20 / 56%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--paper-64);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.proof-chips strong {
+  color: var(--paper);
+  font-weight: 500;
+}
+
+.proof-logos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 48px;
+}
+
+.proof-logo {
+  display: grid;
+  place-items: center;
+  min-height: 144px;
+  padding: 24px;
+  background: var(--grain), rgb(20 20 20 / 56%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--paper);
+  white-space: nowrap;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.proof-logo-goodgirl {
+  font: italic 600 22px / 1 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.proof-logo-sauz {
+  font: 700 22px / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.proof-logo-drizzy {
+  font: 800 24px / 1 var(--font-sans);
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
+}
+
+@media (hover: hover) {
+  .proof-logo:hover {
+    background-color: rgb(20 20 20 / 74%);
+    color: var(--paper);
+  }
+}
+
+/*
+ * Fixed-size drawings (Solutions A to C): each is drawn on a stage of --w × --h pixels, and
+ * script4.js sets --fit so the stage scales down to the space it has.
+ */
+.fit {
+  position: relative;
+  width: 100%;
+  max-width: calc(var(--w) * 1px);
+  margin-inline: auto;
+  overflow: hidden;
+  aspect-ratio: var(--w) / var(--h);
+}
+
+.fit-stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--w) * 1px);
+  height: calc(var(--h) * 1px);
+  margin-left: calc(var(--w) * -0.5px);
+  transform: scale(var(--fit, 1));
+  transform-origin: 50% 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Solution A: the isometric ledger on the left, the copy and steps on the right. */
+.sol-a {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding: 100px 96px 100px 40px;
+}
+
+.sol-a .sa {
+  flex: 0 0 576px;
+  margin: 0;
+}
+
+.sol-a .sol-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.sa-steps {
+  margin: 36px 0 0;
+  padding: 0;
+  border-bottom: 1px solid var(--ink-10);
+  list-style: none;
+}
+
+.sa-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--ink-10);
+  color: var(--ink-64);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.sa-step {
+  flex: 1;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sa-step:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.sa-steps li:not(.is-live) {
+  transition: color 160ms ease;
+}
+
+@media (hover: hover) {
+  .sa-steps li:not(.is-live):hover {
+    color: var(--ink);
+  }
+}
+
+.sa-steps strong {
+  display: block;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* The step on show is live: a small vermilion hexagon, the brand's shape. */
+.sa-steps .is-live::after {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 11.5px;
+  margin-top: 5px;
+  background: var(--vermilion);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+/*
+ * The twist (put the cash to work): the same recovered cash in two places, side by side. The
+ * operating account on paper, treasury on the lighter card with its rate and earnings in
+ * vermilion, because that is the money.
+ */
+.twist {
+  margin-left: var(--side);
+  padding: 96px 64px;
+  border-top: 1px solid var(--ink-10);
+}
+
+.twist h2 {
+  margin: 0;
+  font: 600 32px / 40px var(--font-display);
+  letter-spacing: -0.4px;
+}
+
+.twist h2 span {
+  display: block;
+}
+
+.twist-lede {
+  max-width: 520px;
+  margin: 20px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-72);
+}
+
+.twist-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 1008px;
+  margin-top: 56px;
+  border: 1px solid var(--ink-10);
+}
+
+.twist-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 32px;
+}
+
+.twist-panel-hot {
+  border-left: 1px solid var(--ink-10);
+  background: var(--card);
+}
+
+.twist-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.twist-rate {
+  padding: 4px 10px;
+  border: 1px solid var(--ink-10);
+  color: var(--ink-64);
+  font-size: 13px;
+}
+
+.twist-panel-hot .twist-rate {
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+}
+
+.twist-pile {
+  margin-top: 24px;
+}
+
+.twist-call {
+  fill: var(--vermilion);
+  font: 400 26px var(--font-display);
+}
+
+.twist-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--ink-10);
+  font-size: 14px;
+  color: var(--ink-64);
+}
+
+.twist-result strong {
+  font: 400 34px / 1 var(--font-display);
+}
+
+.twist-panel-hot .twist-result strong {
+  color: var(--vermilion);
+}
+
+/*
+ * The footer, kept short: the logo and one line on the left, three small link groups on the
+ * right, the copyright and legal links under a hairline, then the wordmark in fine vermilion
+ * lines, as wide as the footer and cut off at the bottom. The wordmark scales with the
+ * footer's width (cqi), so it crops the same way at every size.
+ */
+.foot {
+  margin-left: var(--side);
+  border-top: 1px solid var(--ink-10);
+  overflow: clip;
+  container-type: inline-size;
+}
+
+.foot-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 64px;
+  padding: 56px 64px;
+}
+
+.foot-brand {
+  flex: 0 1 280px;
+}
+
+.foot-logo {
+  display: block;
+  width: fit-content;
+  color: var(--ink);
+}
+
+.foot-logo svg {
+  display: block;
+  width: auto;
+  height: 25px;
+}
+
+.foot-brand p {
+  margin: 20px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-64);
+}
+
+.foot-cols {
+  display: flex;
+  gap: 80px;
+}
+
+.foot-col {
+  width: 150px;
+}
+
+.foot-col h2 {
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.foot ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.foot-col li + li {
+  margin-top: 10px;
+}
+
+/* Follow: the LinkedIn and X marks side by side, in place of their names. */
+.foot-social {
+  display: flex;
+  gap: 14px;
+}
+
+.foot-col .foot-social li + li {
+  margin-top: 0;
+}
+
+.foot-social a {
+  display: block;
+}
+
+.foot-social svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.foot-col a,
+.foot-bottom a {
+  color: var(--ink-64);
+  font-size: 14px;
+  line-height: 20px;
+  transition: color 150ms ease;
+}
+
+.foot-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin: 0 64px;
+  padding: 24px 0;
+  border-top: 1px solid var(--ink-10);
+}
+
+.foot-bottom p,
+.foot-bottom a {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink-64);
+}
+
+.foot-bottom ul {
+  display: flex;
+  gap: 24px;
+}
+
+/* The wordmark fades into the paper toward the bottom edge. */
+.foot-mark {
+  position: relative;
+  height: 11.62cqi;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 10%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 10%, transparent 100%);
+}
+
+.foot-mark span {
+  position: absolute;
+  top: -8.9cqi;
+  left: -2cqi;
+  font: 600 30.6cqi / 1 var(--font-sans);
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  color: transparent;
+  background: repeating-linear-gradient(to bottom, var(--vermilion) 0 1px, transparent 1px 3px);
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0.6;
+  user-select: none;
+}
+
+/* The live line: a vermilion hexagon that breathes, because the agents are working now. */
+.foot-live {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.foot-live-mark {
+  flex: none;
+  width: 9px;
+  height: 10.4px;
+  background: var(--vermilion);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .foot-live-mark {
+    animation: foot-live 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes foot-live {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (hover: hover) {
+  .foot-col a:hover,
+  .foot-bottom a:hover,
+  .foot-logo:hover {
+    color: var(--ink);
+  }
+}
+
+/* Mid widths: the two-column sections stack. */
+/*
+ * The final call to action: under the strip, a photo across the whole section beneath an ink
+ * wash, the copy and buttons centred on it in paper.
+ */
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 613px;
+  margin-left: var(--side);
+  padding: 109px 64px 96px;
+  overflow: hidden;
+  color: var(--paper);
+  text-align: center;
+}
+
+.cta-photo,
+.cta::after {
+  position: absolute;
+  top: 13px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 13px);
+}
+
+/* Ink behind the photo keeps the paper copy legible while it loads. */
+.cta-photo {
+  background: var(--ink);
+  object-fit: cover;
+}
+
+.cta::after {
+  content: "";
+  background: rgb(20 20 20 / 52%);
+}
+
+.cta-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.cta h2 {
+  margin: 0;
+  font: 600 32px / 40px var(--font-display);
+  letter-spacing: -0.4px;
+}
+
+.cta h2 span {
+  display: block;
+}
+
+.cta h2,
+.cta p {
+  text-wrap: balance;
+}
+
+.cta p {
+  max-width: 460px;
+  margin: 20px auto 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 32px;
+}
+
+@media (max-width: 1200px) {
+  .problem,
+  .sol-a {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .problem-copy,
+  .sol-a .sa {
+    flex: none;
+  }
+
+  .problem-figure {
+    flex: none;
+    width: 100%;
+    max-width: 556px;
+  }
+
+  .sol-a .sa {
+    width: 100%;
+    max-width: 576px;
+    margin-inline: 0;
+  }
+
+  /* The brand goes above the links. */
+  .foot-top {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .foot-brand {
+    flex: none;
+    max-width: 280px;
+  }
+}
+
+/*
+ * Narrow screens: the sidebar becomes a bar across the top with the logo and a Menu button, and
+ * the hero takes the full width.
+ */
+@media (max-width: 960px) {
+  .side {
+    position: static;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    width: auto;
+    padding: 20px 24px;
+    border-right: 0;
+    border-bottom: 1px solid var(--ink-10);
+  }
+
+  .side-toggle {
+    display: block;
+    padding: 6px 12px;
+    border: 1px solid var(--ink-10);
+    border-radius: 0;
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .side-nav {
+    display: none;
+    flex-basis: 100%;
+  }
+
+  .side-nav.is-open {
+    display: block;
+  }
+
+  .side-map {
+    margin-top: 16px;
+  }
+
+  .hero {
+    margin-left: 0;
+    padding: 48px 24px 12px;
+  }
+
+  h1 {
+    font-size: 40px;
+  }
+
+  .hero-figure {
+    margin-right: -24px;
+    margin-left: -24px;
+  }
+
+  .problem,
+  .proof,
+  .sol {
+    margin-left: 0;
+  }
+
+  .problem,
+  .sol-a {
+    padding: 72px 24px;
+  }
+
+  .problem h2,
+  .sol h2 {
+    font-size: 26px;
+    line-height: 34px;
+  }
+
+  .proof-inner {
+    padding: 40px 24px 48px;
+  }
+
+  .foot {
+    margin-left: 0;
+  }
+
+  .twist {
+    margin-left: 0;
+    padding: 72px 24px;
+  }
+
+  .twist h2 {
+    font-size: 26px;
+    line-height: 34px;
+  }
+
+  .cta {
+    min-height: 0;
+    margin-left: 0;
+    padding: 85px 24px 72px;
+  }
+
+  .cta h2 {
+    font-size: 26px;
+    line-height: 34px;
+  }
+
+  .foot-top {
+    padding: 48px 24px 40px;
+  }
+
+  .foot-bottom {
+    margin: 0 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .proof-logos {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 32px;
+  }
+
+  .proof-logo {
+    min-height: 96px;
+  }
+
+  .foot-cols {
+    flex-wrap: wrap;
+    gap: 32px 40px;
+  }
+
+  .foot-col {
+    width: 140px;
+  }
+
+  .twist-panels {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 40px;
+  }
+
+  .twist-panel {
+    padding: 24px;
+  }
+
+  .cta h2 {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .foot-bottom {
+    flex-wrap: wrap;
+  }
+
+  .foot-live {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .twist-panel-hot {
+    border-top: 1px solid var(--ink-10);
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-nav a,
+  .button,
+  .proof-logo,
+  .foot a {
+    transition: none;
+  }
+
+}
+
+/* Index 5 keeps the 45° strips only around the photo bands (the proof and the call to action);
+   the paper sections meet with space alone, and the treasury column sits on the paper. */
+.problem,
+.twist,
+.foot {
+  border-top: 0;
+}
+
+.problem::before,
+.twist::before,
+.foot::before {
+  content: none;
+}
+
+.twist-panel-hot {
+  background: none;
+}
+
+/*
+ * Index 5's illustrations: the paper trail. Flat retail documents on the paper, each a hairline
+ * card over a strip of 45° lines; hairline ties with hexagon nodes join the lines that agree, and
+ * where the documents disagree the figure is marked in vermilion, tied to its proof and stamped.
+ * Each drawing is a fixed-size stage (.fit) that script6.js scales to fit.
+ */
+.dx {
+  /* Paper raised off the page: hard edges, no blur. A light inner edge top-left, a dark one
+     bottom-right, and a faint drop. */
+  --dx-raise: inset 2px 2px 0 rgb(255 255 255 / 55%), inset -2px -2px 0 rgb(20 20 20 / 4%), 3px 3px 0 rgb(0 0 0 / 5%);
+  --dx-raise-hot: inset 2px 2px 0 rgb(255 255 255 / 22%), inset -2px -2px 0 rgb(0 0 0 / 10%), 3px 3px 0 rgb(0 0 0 / 5%);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.dx .fit-stage > *,
+.dx-scene > * {
+  position: absolute;
+}
+
+/* The field of other lines behind the hero's documents, fading out at the edges. */
+.dx-field {
+  z-index: -2;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 45%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 60% 70% at 50% 45%, #000 30%, transparent 100%);
+}
+
+.dx-field rect {
+  fill: rgb(20 20 20 / 7%);
+}
+
+.dx-field rect.is-hot {
+  fill: rgb(226 70 31 / 45%);
+}
+
+/*
+ * A document: paper, a hairline, and a strip of 45° lines offset behind it. The paper is drawn
+ * by ::after over the lines' ::before, both under the card's content, so it stays opaque while
+ * the card fades in.
+ */
+.dx-doc {
+  padding: 18px 20px;
+  border: 1px solid rgb(20 20 20 / 22%);
+}
+
+.dx-doc::before,
+.dx-doc::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+}
+
+.dx-doc::before {
+  top: 6px;
+  right: -7px;
+  bottom: -7px;
+  left: 6px;
+  background: repeating-linear-gradient(135deg, transparent 0 3px, rgb(20 20 20 / 16%) 3px 4px);
+}
+
+.dx-doc::after {
+  inset: 0;
+  background: var(--paper);
+  box-shadow: var(--dx-raise);
+}
+
+.dx-head {
+  display: flex;
+  flex-direction: column;
+  height: 44px;
+}
+
+.dx-kicker {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-64);
+}
+
+.dx-ref {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-64);
+}
+
+.dx-head .dx-ref {
+  color: var(--ink);
+}
+
+.dx-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  border-top: 1px solid var(--ink-10);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.dx-label {
+  color: var(--ink-72);
+}
+
+.dx-bar {
+  flex: none;
+  height: 6px;
+  background: var(--ink-10);
+}
+
+.dx-amt {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.dx-total {
+  border-top-color: var(--ink);
+  font-weight: 600;
+}
+
+.dx-total .dx-label {
+  color: var(--ink);
+}
+
+/* Where the documents disagree: the figure marked in vermilion, swept in like a highlighter. */
+.dx-mark {
+  margin-right: -6px;
+  padding: 2px 6px;
+  background: linear-gradient(var(--vermilion), var(--vermilion)) no-repeat 0 0 / 100% 100%;
+  color: var(--paper);
+  font-weight: 600;
+}
+
+/* The proof: the figure that settles it, boxed. */
+.dx-box {
+  margin-right: -6px;
+  padding: 1px 5px;
+  border: 1px solid var(--vermilion);
+  font-weight: 600;
+}
+
+/* Ties between documents, and their hexagon nodes. */
+.dx-ties {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.dx-tie {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+}
+
+.dx-tie-hot {
+  stroke: var(--vermilion);
+  stroke-width: 1.4;
+}
+
+.dx-tie-dash {
+  stroke-dasharray: 0.04 0.04;
+}
+
+.dx-node {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.dx-node-ink {
+  fill: var(--ink);
+}
+
+.dx-node-hot {
+  fill: var(--vermilion);
+  stroke: var(--vermilion);
+}
+
+/* The stamp: paid back, or filed. Square, a little askew, as if by hand. */
+.dx-stamp {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--vermilion);
+  background: var(--paper);
+  color: var(--vermilion);
+  transform: rotate(-3deg);
+  box-shadow: var(--dx-raise);
+}
+
+.dx-stamp b {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dx-stamp span {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+/* The signature on the proof of delivery. */
+.dx-sign {
+  width: 120px;
+  height: 24px;
+}
+
+.dx-sign path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The problem's statement: a bar per type, the part in error from the left in vermilion. */
+.dx-legend {
+  display: flex;
+  gap: 20px;
+  height: 32px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--ink-64);
+}
+
+.dx-legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dx-key {
+  width: 10px;
+  height: 10px;
+  background: var(--stone-light);
+}
+
+.dx-row-type {
+  height: 44px;
+}
+
+.dx-row-type .dx-label {
+  flex: none;
+  width: 96px;
+}
+
+.dx .dx-twist-q {
+  height: 36px;
+}
+
+.dx .dx-twist-q .dx-label {
+  width: 32px;
+}
+
+.dx-track {
+  display: flex;
+  gap: 2px;
+}
+
+.dx-seg {
+  display: block;
+  height: 10px;
+  background: var(--stone-light);
+  transform-origin: 0 50%;
+}
+
+.dx-seg-ink {
+  background: var(--ink-28);
+}
+
+.dx-key-hot,
+.dx-seg-hot {
+  background: var(--vermilion);
+}
+
+.dx-sum {
+  height: 60px;
+  gap: 12px;
+  border-top-color: var(--ink);
+}
+
+.dx-sum-fig {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dx-sum-of {
+  color: var(--ink-64);
+}
+
+/* Connect: the hub. */
+.dx-hub {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.dx-logo {
+  fill: var(--ink);
+}
+
+.dx-caption {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.dx-doc-src .dx-head {
+  height: 32px;
+}
+
+/* Recover: the finding. */
+.dx-flag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.dx-flag i {
+  width: 10px;
+  height: 11.5px;
+  background: var(--vermilion);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+/* Approve: the proof attached, and the two buttons. */
+.dx-row-files {
+  height: 64px;
+  gap: 8px;
+}
+
+.dx-file {
+  display: flex;
+  align-items: flex-end;
+  width: 52px;
+  height: 40px;
+  padding: 4px 6px;
+  border: 1px solid rgb(20 20 20 / 22%);
+  background: repeating-linear-gradient(to bottom, transparent 0 6px, var(--ink-10) 6px 7px) 6px 6px / calc(100% - 12px) 18px no-repeat;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  box-shadow: var(--dx-raise);
+}
+
+.dx-row-actions {
+  height: 56px;
+  gap: 8px;
+}
+
+.dx-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--ink-28);
+  font-size: 13px;
+  box-shadow: var(--dx-raise);
+}
+
+.dx-btn-hot {
+  border-color: var(--vermilion);
+  background: var(--vermilion);
+  color: var(--paper);
+  box-shadow: var(--dx-raise-hot);
+}
+
+/* Earn: the balance, and the cash landing. */
+.dx-row-balance {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  height: 72px;
+  border-top: 0;
+}
+
+.dx-balance {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 36px;
+  letter-spacing: -0.6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The steps' scenes: one shows at a time. */
+.dx-scene {
+  inset: 0;
+  transition: opacity 0.3s ease;
+}
+
+.dx-scene:not(.is-on) {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/*
+ * The play-in (script6.js adds .dx-armed, then .is-on to each drawing, or to the step's scene):
+ * the documents settle, the ties draw, the mismatch is marked, the proof boxed, then the stamp.
+ * Without the script, or with reduced motion, each stands finished.
+ */
+.dx-armed .dx-play.is-on .dx-a,
+.dx-armed.dx-play.is-on .dx-a {
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+
+.dx-armed .dx-play:not(.is-on) .dx-a,
+.dx-armed.dx-play:not(.is-on) .dx-a {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.dx-armed .dx-play:not(.is-on) .dx-stamp.dx-a,
+.dx-armed.dx-play:not(.is-on) .dx-stamp.dx-a {
+  transform: rotate(-3deg) scale(1.12);
+}
+
+.dx-armed .dx-play.is-on .dx-tie,
+.dx-armed.dx-play.is-on .dx-tie {
+  transition: stroke-dashoffset 0.6s ease;
+  transition-delay: var(--d, 0ms);
+}
+
+.dx-armed .dx-play:not(.is-on) .dx-tie,
+.dx-armed.dx-play:not(.is-on) .dx-tie {
+  stroke-dashoffset: 1;
+}
+
+.dx-armed .dx-play.is-on :is(.dx-mark, .dx-box),
+.dx-armed.dx-play.is-on :is(.dx-mark, .dx-box) {
+  transition: background-size 0.5s ease, color 0.3s ease, border-color 0.3s ease;
+  transition-delay: var(--d, 0ms);
+}
+
+.dx-armed .dx-play:not(.is-on) .dx-mark,
+.dx-armed.dx-play:not(.is-on) .dx-mark {
+  background-size: 0% 100%;
+  color: var(--ink);
+}
+
+.dx-armed .dx-play:not(.is-on) .dx-box,
+.dx-armed.dx-play:not(.is-on) .dx-box {
+  border-color: transparent;
+}
+
+.dx-armed .dx-play.is-on .dx-row-type .dx-seg,
+.dx-armed.dx-play.is-on .dx-row-type .dx-seg {
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+
+.dx-armed .dx-play:not(.is-on) .dx-seg,
+.dx-armed.dx-play:not(.is-on) .dx-seg {
+  transform: scaleX(0);
+}
+
+/* The dashed tie draws in place: it only fades. */
+.dx-armed .dx-play:not(.is-on) .dx-tie-dash,
+.dx-armed.dx-play:not(.is-on) .dx-tie-dash {
+  stroke-dashoffset: 0;
+  opacity: 0;
+}
+
+.dx-armed .dx-play.is-on .dx-tie-dash,
+.dx-armed.dx-play.is-on .dx-tie-dash {
+  transition: opacity 0.4s ease;
+  transition-delay: var(--d, 0ms);
+}
+
+/* Phones: the hero's documents stay legible: the stage is drawn wider than the screen and cropped
+   to its middle, the remittance with its mismatch, the other two running off either side. */
+@media (max-width: 640px) {
+  .hero-figure .fit {
+    width: 640px;
+    max-width: none;
+    margin-left: calc(50% - 320px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dx-scene,
+  .sa-steps li {
+    transition: none;
+  }
+}
+
+/*
+ * Index 6's illustrations: abstract 2D instruments on the paper. Broken concentric arcs (every
+ * deduction held back), protractor ticks and dials (how much of it is wrong), dashed circle grids
+ * like a drafting sheet, viewfinder brackets (what Cypress found), one rounded track (a case as a
+ * line), and only a few small UI chips on top. Built on Index 5's stage (.fit, .dx) and play-in.
+ */
+.dx .ax-svg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ax-svg path,
+.ax-svg circle {
+  fill: none;
+}
+
+/* The broken rings. */
+.ax-seg {
+  stroke-linecap: butt;
+}
+
+.ax-s1 {
+  stroke: rgb(20 20 20 / 9%);
+}
+
+.ax-s2 {
+  stroke: rgb(20 20 20 / 16%);
+}
+
+.ax-s3 {
+  stroke: rgb(20 20 20 / 30%);
+}
+
+.ax-hot {
+  stroke: rgb(226 70 31 / 55%);
+}
+
+.ax-target,
+.ax-hot-solid {
+  stroke: var(--vermilion);
+}
+
+.ax-ink-solid {
+  stroke: var(--ink);
+}
+
+/* The hero's rings fade out toward the stage's edges, so nothing is cut off. */
+.ax-field {
+  -webkit-mask-image: radial-gradient(ellipse 52% 92% at 50% 90%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 52% 92% at 50% 90%, #000 45%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ax-spin {
+    transform-origin: 568px 380px;
+    animation: ax-spin 300s linear infinite;
+  }
+
+  .ax-spin-b {
+    animation-duration: 420s;
+    animation-direction: reverse;
+  }
+}
+
+@keyframes ax-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Hairlines: the baseline, ticks, rings, the drafting grid. */
+.ax-base {
+  stroke: rgb(20 20 20 / 28%);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.ax-tick {
+  stroke: rgb(20 20 20 / 44%);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.ax-ring {
+  stroke: rgb(20 20 20 / 14%);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.ax-grid circle {
+  stroke: rgb(20 20 20 / 10%);
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Cypress at the centre. */
+.ax-hub {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.ax-svg .ax-logo path {
+  fill: var(--ink);
+}
+
+/* The viewfinder: what Cypress has found. */
+.ax-hud path {
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.ax-hud-hot path {
+  stroke: var(--vermilion);
+}
+
+.ax-hud .ax-hud-tick {
+  stroke-width: 1;
+}
+
+/* The few bits of UI: a chip, a tag, two buttons. */
+.ax-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 1px solid rgb(20 20 20 / 22%);
+  background: var(--paper);
+  box-shadow: var(--dx-raise);
+  white-space: nowrap;
+}
+
+.ax-chip-k {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-64);
+}
+
+.ax-chip-v {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ax-chip-v small {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-64);
+}
+
+.ax-chip-v.is-hot {
+  color: var(--vermilion);
+}
+
+.ax-chip-s {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-72);
+}
+
+.ax-hex {
+  flex: none;
+  width: 8px;
+  height: 9.2px;
+  background: var(--vermilion);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.ax-chip-card {
+  width: 220px;
+}
+
+.ax-btns {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.ax-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--ink-28);
+  font-size: 12px;
+  box-shadow: var(--dx-raise);
+}
+
+.ax-btn.is-hot {
+  border-color: var(--vermilion);
+  background: var(--vermilion);
+  color: var(--paper);
+  box-shadow: var(--dx-raise-hot);
+}
+
+.ax-tag {
+  padding: 5px 9px;
+  border: 1px solid var(--vermilion);
+  background: var(--paper);
+  color: var(--vermilion);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: var(--dx-raise);
+}
+
+/* The problem's protractor: an ink half-disc with grain, ticked in paper, the wedge in error. */
+.ax-disc {
+  border-radius: 240px 240px 0 0;
+  background: var(--grain), var(--ink);
+}
+
+.ax-wedge {
+  fill: var(--vermilion) !important;
+}
+
+.ax-disc-ring {
+  stroke: rgb(243 242 239 / 22%);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.ax-tick-paper {
+  stroke: rgb(243 242 239 / 48%);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.ax-tick-paper.is-major {
+  stroke: rgb(243 242 239 / 80%);
+}
+
+.ax-needle {
+  stroke: var(--paper);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.ax-dial-n {
+  transform: translate(-50%, -50%);
+  font-size: 11px;
+  color: rgb(243 242 239 / 64%);
+  font-variant-numeric: tabular-nums;
+}
+
+.ax-dial-pct {
+  transform: translate(-50%, -50%);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.dx-armed .dx-play:not(.is-on) .ax-dial-pct,
+.dx-armed.dx-play:not(.is-on) .ax-dial-pct {
+  transform: translate(-50%, calc(-50% + 8px));
+}
+
+.ax-key {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 13px;
+  color: var(--ink-72);
+}
+
+.ax-key span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ax-key i {
+  width: 10px;
+  height: 10px;
+  background: var(--ink);
+}
+
+.ax-key i.ax-key-hot {
+  background: var(--vermilion);
+}
+
+.ax-key b {
+  margin-left: 6px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The solution's track: a case as a line, drawn on to the step on show. */
+.ax-track {
+  stroke: rgb(20 20 20 / 22%);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.ax-line-on,
+.ax-progress {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.ax-hotseg {
+  stroke: var(--vermilion);
+  stroke-width: 6;
+}
+
+.ax-src {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-64);
+}
+
+.ax-src.is-on {
+  color: var(--ink);
+}
+
+/* Phones: the hero's stage is cropped to the part that tells the story: Cypress, the target and
+   its chip, with the rings running off the left. */
+@media (max-width: 640px) {
+  .hero-figure .ax-hero {
+    width: 560px;
+    margin-left: calc(100% - 572px);
+  }
+}
